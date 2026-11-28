@@ -37,7 +37,7 @@
 - [x] 0.7 Configurar `allowBuilds` de pnpm si hay dependencias nativas
 - [x] 0.8 Higiene del repo: `.gitignore`, `.editorconfig`, `.env.example`, README
 - [x] 0.9 CI de GitHub Actions: install, lint, typecheck, build
-- [x] 0.10 Verificar `pnpm build` y `pnpm preview`; commit pendiente de crear
+- [x] 0.10 Verificar `pnpm build` y `pnpm preview`; commit creado
 
 **Criterio de cierre:** build limpio, CI verde, sin contenido profesional ni UI final.
 
@@ -92,8 +92,8 @@ pnpm typecheck
 
 ## Próximo paso
 
-1. Crear el commit de Fase 0 en `build/initialize`.
-2. Publicar la rama y abrir PR para que corra CI.
+1. Publicar `build/initialize` y abrir PR para que corra CI.
+2. Revisar el preview de Vercel cuando exista proyecto conectado.
 3. Iniciar Fase 1 con las decisiones de idioma, rutas y modelo de contenido.
 
 Si se interrumpe la sesión, retomar desde la primera casilla sin marcar.
