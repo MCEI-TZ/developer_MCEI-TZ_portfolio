@@ -9,7 +9,7 @@
 - **Rama:** `build/initialize`
 - **Base:** `main` (solo `LICENSE` + `.git`)
 - **Objetivo inmediato:** revisar el primer commit y abrir PR; después iniciar Fase 1.
-- **Última verificación local:** lint, typecheck, build y preview correctos (2026-11-28).
+- **Última verificación local:** dev, lint, typecheck, build y preview correctos (2026-11-28).
 
 ## Decisiones cerradas
 
@@ -37,7 +37,7 @@
 - [x] 0.7 Configurar `allowBuilds` de pnpm si hay dependencias nativas
 - [x] 0.8 Higiene del repo: `.gitignore`, `.editorconfig`, `.env.example`, README
 - [x] 0.9 CI de GitHub Actions: install, lint, typecheck, build
-- [x] 0.10 Verificar `pnpm build` y `pnpm preview`; commit creado
+- [x] 0.10 Verificar `pnpm dev`, `pnpm build` y `pnpm preview`; commit creado
 
 **Criterio de cierre:** build limpio, CI verde, sin contenido profesional ni UI final.
 
@@ -47,7 +47,7 @@
 - `@iconify-json/lucide` se añadió para empaquetar iconos localmente; evita el timeout de Iconify en preview.
 - `@nuxt/fonts` descarga Geist, Instrument Serif y JetBrains Mono en build y las sirve desde el bundle.
 - La home es un placeholder deliberado; no hay contenido profesional ni diseño final.
-- `pnpm dev` no se dejó ejecutándose; el smoke test se hizo con `pnpm preview` en el puerto 3100.
+- `pnpm dev` y `pnpm preview` se verificaron en los puertos 3200 y 3100; ambos servidores se detuvieron después del smoke test.
 - El CI aún no se ha ejecutado en GitHub porque la rama no se ha publicado.
 
 ## Fases siguientes (resumen)
