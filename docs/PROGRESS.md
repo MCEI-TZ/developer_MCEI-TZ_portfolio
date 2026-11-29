@@ -1,32 +1,34 @@
 # Portfolio — Progress & Milestones
 
 > Memoria de trabajo del proyecto. Actualizar al cerrar cada tarea.
+> Reglas para agentes: ver `AGENTS.md`.
 > Última actualización: 2026-11-28
 
 ## Estado actual
 
-- **Fase:** 0 — Preparación del entorno (cerrada localmente)
-- **Rama:** `build/initialize`
-- **Base:** `main` (solo `LICENSE` + `.git`)
-- **Objetivo inmediato:** revisar el primer commit y abrir PR; después iniciar Fase 1.
-- **Última verificación local:** dev, lint, typecheck, build y preview correctos (2026-11-28).
+- **Fase activa:** 1 — Arquitectura y diseño (en preparación; sin implementación todavía).
+- **Fase 0:** cerrada. Merge en `main` vía PR #2 (`1a4107c`). Issue #1.
+- **Rama de trabajo actual:** `docs/agents-and-progress` (documentación de agentes y progreso).
+- **Base:** `main`.
+- **Pendiente antes de Fase 1:** responder el cuestionario de arquitectura y aprobar skills, labels y milestones.
 
 ## Decisiones cerradas
 
 | Tema | Decisión |
 |---|---|
-| Idioma | Bilingüe EN/ES. **Tentativo:** inglés por defecto (`/`), español en `/es`. Confirmar en Fase 1.1. |
+| Idioma | Bilingüe EN/ES. **Tentativo:** inglés por defecto (`/`), español en `/es`. Confirmar en Fase 1. |
 | Tema | Claro y oscuro disponibles. Preferencia inicial `system`, fallback `dark`. |
 | IA | **No** se implementa por ahora. Solo se deja la arquitectura preparada. |
 | Contenido | Nuxt Content v3 + Zod en Fase 3. Sin base de datos. |
 | Render | Híbrido: prerender de páginas públicas + Nitro para futuros endpoints. |
-| Rama de trabajo | `build/initialize` para Fase 0. |
 | Node | 24 (`.nvmrc`), `engines >=22.12.0`. |
 | Gestor | pnpm 11.23.0 fijado con `packageManager`. |
 | Estilos | Tailwind 4 CSS-first + tokens Nuxt UI en `app/assets/css/main.css`. |
 | Iconos | `@iconify-json/lucide` local; sin descargas en runtime. |
+| Flujo Git | Ramas `<tipo>/<descripcion>`, Conventional Commits, PR a `main`, merge solo con aprobación. |
+| Issues | Asignado a `MCEI-TZ`, con labels y milestone por fase. |
 
-## Fase 0 — Preparación del entorno
+## Fase 0 — Preparación del entorno (cerrada)
 
 - [x] 0.1 Verificar entorno local
 - [x] 0.2 Crear rama `build/initialize`
@@ -37,9 +39,10 @@
 - [x] 0.7 Configurar `allowBuilds` de pnpm si hay dependencias nativas
 - [x] 0.8 Higiene del repo: `.gitignore`, `.editorconfig`, `.env.example`, README
 - [x] 0.9 CI de GitHub Actions: install, lint, typecheck, build
-- [x] 0.10 Verificar `pnpm dev`, `pnpm build` y `pnpm preview`; commit creado
+- [x] 0.10 Verificar `pnpm dev`, `pnpm build`, `pnpm preview`; PR #2 mergeado
+- [x] 0.11 CI verde en GitHub Actions (run `46201488486`)
 
-**Criterio de cierre:** build limpio, CI verde, sin contenido profesional ni UI final.
+**Criterio de cierre cumplido:** build limpio, CI verde, sin contenido profesional ni UI final.
 
 ### Notas de Fase 0
 
@@ -47,17 +50,38 @@
 - `@iconify-json/lucide` se añadió para empaquetar iconos localmente; evita el timeout de Iconify en preview.
 - `@nuxt/fonts` descarga Geist, Instrument Serif y JetBrains Mono en build y las sirve desde el bundle.
 - La home es un placeholder deliberado; no hay contenido profesional ni diseño final.
-- `pnpm dev` y `pnpm preview` se verificaron en los puertos 3200 y 3100; ambos servidores se detuvieron después del smoke test.
-- El CI aún no se ha ejecutado en GitHub porque la rama no se ha publicado.
+- Advertencias no bloqueantes: `NDT_DEP_0005` (Nuxt DevTools) y `css.devSourcemap` deprecado.
+- Advertencia de CI: `actions/checkout@v4`, `actions/setup-node@v4` y `pnpm/action-setup@v4` usan Node 20; revisar actualización en Fase 6.
+
+## Fase 1 — Arquitectura y diseño (en preparación)
+
+- [ ] 1.0 Cuestionario de arquitectura respondido
+- [ ] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
+- [ ] 1.2 Mapa de rutas y navegación
+- [ ] 1.3 Modelo de contenido v1, relaciones y reglas de validación
+- [ ] 1.4 Tokens: color, tipografía, espaciado, radios, sombras, motion
+- [ ] 1.5 Selección de fuentes e iconos; estrategia de carga
+- [ ] 1.6 Shell: header, footer, contenedor, grid, skip link
+- [ ] 1.7 Inventario de componentes y estados
+- [ ] 1.8 Wireframe y prototipo visual de home
+- [ ] 1.9 Baseline de accesibilidad y contraste
+- [ ] 1.10 ADRs: rendering, contenido, estilos, i18n, testing
+
+**Criterio de cierre:** prototipo de home aprobado, tokens implementados, shell navegable, ADRs escritos. Sin contenido final.
 
 ## Fases siguientes (resumen)
 
-- [ ] **Fase 1 — Arquitectura y diseño:** rutas, modelo de contenido, tokens, tipografía, shell, prototipo de home, ADRs.
 - [ ] **Fase 2 — Interfaz:** layout, header, hero, proyectos, experiencia, skills, formación, contacto, responsive, motion, a11y, performance.
 - [ ] **Fase 3 — Contenido:** Content + Zod, colecciones, schemas, contenido real, páginas de detalle, validación, JSON export.
 - [ ] **Fase 4 — Funcionalidades:** búsqueda, filtros, i18n, CV imprimible + JSON Resume, contacto, IA (solo si se aprueba).
 - [ ] **Fase 5 — Calidad:** Vitest, Playwright, axe, SEO, performance, seguridad, cross-browser.
 - [ ] **Fase 6 — Despliegue:** Vercel, dominio, CI final, Search Console, monitorización, mantenimiento.
+
+## Skills y herramientas
+
+- **Instaladas:** ninguna en `.agents/` salvo `find-skills` (pendiente decidir si se versiona).
+- **Recomendadas, pendientes de aprobación:** ver `AGENTS.md` sección 6.
+- **MCPs:** Nuxt MCP y Context7 pendientes de evaluación.
 
 ## Entorno verificado
 
@@ -67,10 +91,10 @@
 | pnpm | 11.23.0 |
 | Git | 2.56.1 |
 | OpenCode | 2.4.2 |
-| GitHub CLI | 2.106.0 (sin autenticar) |
+| GitHub CLI | 2.106.0 (autenticado como `MCEI-TZ`) |
 | Vercel CLI | no instalada |
 
-## Comandos previstos
+## Comandos
 
 ```bash
 pnpm dev
@@ -82,7 +106,7 @@ pnpm typecheck
 
 ## Registro de hitos
 
-- [x] **Hito 0:** entorno reproducible, scaffold, tema base, CI y build local.
+- [x] **Hito 0:** entorno reproducible, scaffold, tema base, CI y build local; mergeado en `main`.
 - [ ] **Hito 1:** arquitectura, rutas, modelo de contenido, tokens y prototipo de home aprobados.
 - [ ] **Hito 2:** interfaz completa responsive, accesible y rápida.
 - [ ] **Hito 3:** contenido real validado y export JSON versionado.
@@ -92,8 +116,8 @@ pnpm typecheck
 
 ## Próximo paso
 
-1. Publicar `build/initialize` y abrir PR para que corra CI.
-2. Revisar el preview de Vercel cuando exista proyecto conectado.
-3. Iniciar Fase 1 con las decisiones de idioma, rutas y modelo de contenido.
+1. Responder el cuestionario de arquitectura de Fase 1.
+2. Aprobar skills a instalar y labels/milestones a crear.
+3. Crear la rama de Fase 1 y el issue correspondiente con labels y asignado a `MCEI-TZ`.
 
-Si se interrumpe la sesión, retomar desde la primera casilla sin marcar.
+Si se interrumpe la sesión, retomar desde la primera casilla sin marcar de Fase 1.
