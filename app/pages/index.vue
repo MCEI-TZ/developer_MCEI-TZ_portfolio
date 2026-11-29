@@ -32,12 +32,14 @@ useSeoMeta({
             <UButton
               :to="localePath('projects')"
               :label="t('home.hero.ctaProjects')"
+              size="lg"
             />
             <UButton
               :to="localePath('contact')"
               :label="t('home.hero.ctaContact')"
               color="neutral"
               variant="outline"
+              size="lg"
             />
           </div>
         </div>
@@ -76,7 +78,7 @@ useSeoMeta({
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="border-b border-default">
+    <section id="projects" class="scroll-mt-28 border-b border-default">
       <UContainer class="py-20">
         <SiteSectionHeading
           :title="t('home.sections.projects.title')"
@@ -85,10 +87,10 @@ useSeoMeta({
 
         <div class="mt-10 grid gap-6 md:grid-cols-2">
           <article
-            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-accented"
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8"
           >
             <div class="flex items-baseline justify-between gap-4">
-              <h3 class="font-display text-lg text-highlighted">
+              <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">
                 API gateway
               </h3>
               <span class="font-mono text-xs text-dimmed">
@@ -130,10 +132,10 @@ useSeoMeta({
           </article>
 
           <article
-            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-accented"
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8"
           >
             <div class="flex items-baseline justify-between gap-4">
-              <h3 class="font-display text-lg text-highlighted">
+              <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">
                 Data pipeline
               </h3>
               <span class="font-mono text-xs text-dimmed">
@@ -178,7 +180,7 @@ useSeoMeta({
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="border-b border-default">
+    <section id="experience" class="scroll-mt-28 border-b border-default">
       <UContainer class="py-20">
         <SiteSectionHeading
           :title="t('home.sections.experience.title')"
@@ -186,9 +188,9 @@ useSeoMeta({
         />
 
         <div class="mt-10 grid gap-6 md:grid-cols-2">
-          <article class="rounded-lg border border-default bg-elevated/50 p-6">
+          <article class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8">
             <p class="font-mono text-xs text-dimmed">2025 — Present</p>
-            <h3 class="mt-3 font-display text-lg text-highlighted">
+            <h3 class="mt-3 font-display text-lg text-highlighted transition-colors group-hover:text-primary">
               Backend Engineer
             </h3>
             <p class="mt-1 text-sm text-muted">Example Company</p>
@@ -200,9 +202,9 @@ useSeoMeta({
             </ul>
           </article>
 
-          <article class="rounded-lg border border-default bg-elevated/50 p-6">
+          <article class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8">
             <p class="font-mono text-xs text-dimmed">2024 — 2025</p>
-            <h3 class="mt-3 font-display text-lg text-highlighted">
+            <h3 class="mt-3 font-display text-lg text-highlighted transition-colors group-hover:text-primary">
               Backend Intern
             </h3>
             <p class="mt-1 text-sm text-muted">Example Startup</p>
@@ -217,7 +219,7 @@ useSeoMeta({
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="border-b border-default">
+    <section id="skills" class="scroll-mt-28 border-b border-default">
       <UContainer class="py-20">
         <SiteSectionHeading
           :title="t('home.sections.skills.title')"
@@ -265,15 +267,15 @@ useSeoMeta({
     </section>
 
     <!-- Education -->
-    <section id="education" class="border-b border-default">
+    <section id="education" class="scroll-mt-28 border-b border-default">
       <UContainer class="py-20">
         <SiteSectionHeading
           :title="t('home.sections.education.title')"
           :description="t('home.sections.education.description')"
         />
 
-        <ul class="mt-10 space-y-6">
-          <li>
+        <ul class="mt-10 divide-y divide-default">
+          <li class="py-6 first:pt-0 last:pb-0">
             <p class="font-mono text-xs text-dimmed">2020 — 2024</p>
             <h3 class="mt-2 font-display text-lg text-highlighted">
               Bachelor of Science in Computer Science
@@ -285,15 +287,15 @@ useSeoMeta({
     </section>
 
     <!-- Achievements -->
-    <section id="achievements" class="border-b border-default">
+    <section id="achievements" class="scroll-mt-28 border-b border-default">
       <UContainer class="py-20">
         <SiteSectionHeading
           :title="t('home.sections.achievements.title')"
           :description="t('home.sections.achievements.description')"
         />
 
-        <ul class="mt-10 space-y-6">
-          <li>
+        <ul class="mt-10 divide-y divide-default">
+          <li class="py-6 first:pt-0 last:pb-0">
             <p class="font-mono text-xs text-dimmed">2025</p>
             <h3 class="mt-2 font-display text-lg text-highlighted">
               Internal reliability award
@@ -301,7 +303,7 @@ useSeoMeta({
             <p class="mt-1 text-sm text-muted">Example Company</p>
           </li>
 
-          <li>
+          <li class="py-6 first:pt-0 last:pb-0">
             <p class="font-mono text-xs text-dimmed">2024</p>
             <h3 class="mt-2 font-display text-lg text-highlighted">
               Talk: Practical backend observability
@@ -313,7 +315,7 @@ useSeoMeta({
     </section>
 
     <!-- Contact -->
-    <section id="contact">
+    <section id="contact" class="scroll-mt-28">
       <UContainer class="py-20">
         <SiteSectionHeading
           :title="t('home.sections.contact.title')"
@@ -324,6 +326,7 @@ useSeoMeta({
           <UButton
             :to="localePath('contact')"
             :label="t('home.hero.ctaContact')"
+            size="lg"
           />
           <UButton
             to="https://github.com/MCEI-TZ"
@@ -332,6 +335,7 @@ useSeoMeta({
             label="GitHub"
             color="neutral"
             variant="outline"
+            size="lg"
           />
         </div>
       </UContainer>

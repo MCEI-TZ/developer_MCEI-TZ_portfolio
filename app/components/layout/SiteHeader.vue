@@ -62,7 +62,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
           v-for="item in desktopItems"
           :key="item.label"
           :to="item.to"
-          class="text-sm text-muted transition-colors hover:text-highlighted"
+          class="rounded-md px-2 py-1 text-sm text-muted transition-colors hover:bg-elevated/50 hover:text-highlighted focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
           {{ item.label }}
         </NuxtLink>
