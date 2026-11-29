@@ -79,3 +79,12 @@
 - El contenido es placeholder y se reemplaza en Fase 3.
 - Los textos de la interfaz son bilingües.
 - El diseño evita el patrón genérico de hero con degradado y tarjetas iguales.
+
+## Refinamientos de Fase 2
+
+- Las secciones usan `scroll-mt-28` para compensar el header sticky.
+- Los CTAs principales usan `size="lg"`.
+- La navegación de escritorio tiene hover de fondo y foco visible.
+- Las tarjetas de proyectos y experiencia usan padding más amplio en escritorio y hover de borde en verde.
+- El título de cada tarjeta cambia a verde en hover para reforzar la interacción.
+- Formación y logros usan separadores horizontales para mantener la lectura editorial.

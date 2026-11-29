@@ -6,14 +6,12 @@
 
 ## Estado actual
 
-- **Fase activa:** 1 — Arquitectura y diseño (refinada y lista para PR).
+- **Fase activa:** 2 — Refinamiento de UI, diseño y responsive (en curso).
+- **Fase 1:** cerrada. PR #5 fusionado en `main` (`eeec998`). Issue #4 cerrado.
 - **Fase 0:** cerrada. PR #2 fusionado en `main` (`1a4107c`). Issue #1 con milestone `Phase 0` y labels `phase:0`.
 - **Documentación de agentes:** PR #3 fusionado en `main` (`4cbbc15`). Rama borrada.
-- **Rama de trabajo actual:** `feat/phase-1-architecture`, desde `main` (`4cbbc15`).
-- **Issue de Fase 1:** #4 (milestone `Phase 1`, labels `enhancement`, `phase:1`, `area:ui`, `area:content`, asignado a `MCEI-TZ`).
-- **Cuestionario de arquitectura:** respondido y refinado con preguntas de diseño.
-- **Skills, labels y milestones:** aprobados y creados (ver `AGENTS.md`).
-- **PR de Fase 1:** #5 abierto, con refinamientos pendientes de push.
+- **Rama de trabajo actual:** `feat/phase-2-design`, desde `fix/i18n-locale-switcher` (`19fc8ca`).
+- **Issue de Fase 2:** #7 (milestone `Phase 2`, labels `enhancement`, `phase:2`, `area:ui`, `accessibility`, asignado a `MCEI-TZ`).
 
 ## Decisiones cerradas
 
@@ -104,6 +102,26 @@
 - [ ] **Fase 4 — Funcionalidades:** búsqueda, filtros, i18n, CV imprimible + JSON Resume, contacto, IA (solo si se aprueba).
 - [ ] **Fase 5 — Calidad:** Vitest, Playwright, axe, SEO, performance, seguridad, cross-browser.
 - [ ] **Fase 6 — Despliegue:** Vercel, dominio, CI final, Search Console, monitorización, mantenimiento.
+
+## Fase 2 — Refinamiento de UI, diseño y responsive (en curso)
+
+- [x] 2.1 Revisar visualmente el shell y la home con Playwright
+- [x] 2.2 Refinar header, drawer, footer y navegación
+- [x] 2.3 Refinar hero y jerarquía tipográfica
+- [x] 2.4 Refinar tarjetas editoriales de proyectos
+- [x] 2.5 Refinar experiencia, skills, formación, logros y contacto
+- [ ] 2.6 Validar responsive en 360, 768, 1024 y 1440 px
+- [ ] 2.7 Validar teclado, foco, contraste y reduced motion
+- [ ] 2.8 Optimizar imágenes, fuentes y bundle
+- [ ] 2.9 Ajustar SEO base y metadatos por página
+- [ ] 2.10 Documentar decisiones de diseño en `docs/architecture/`
+
+### Notas de Fase 2
+
+- Se añadió `scroll-mt-28` a las secciones para compensar el header sticky.
+- Se refinaron los CTAs del hero y de contacto con `size="lg"`.
+- Se añadieron estados de hover y foco más claros en la navegación de escritorio.
+- Se mejoró el padding y el hover de las tarjetas de proyectos y experiencia.
 
 ## Skills y herramientas
 
