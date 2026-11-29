@@ -92,13 +92,15 @@ Repositorio: `MCEI-TZ/developer_MCEI-TZ_portfolio`.
 
 Labels existentes en el repositorio: `accessibility`, `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question`, `wontfix`.
 
-Propuesta de labels adicionales (pendiente de aprobación para crearlos):
+Labels adicionales creados el 2026-11-28:
 
-| Grupo | Labels propuestos |
+| Grupo | Labels |
 |---|---|
 | Fase | `phase:0` … `phase:6` |
 | Área | `area:ui`, `area:content`, `area:seo`, `area:ci`, `area:docs`, `area:deps` |
 | Prioridad | `priority:high`, `priority:medium`, `priority:low` |
+
+Milestones creados: `Phase 0` … `Phase 6`.
 
 ### 5.2 Comandos de referencia
 
@@ -112,26 +114,29 @@ Nota: al crear un issue, el agente debe pasar `--assignee MCEI-TZ` y al menos un
 
 ## 6. Skills y herramientas
 
-Skills recomendadas (aún **no** instaladas; requieren aprobación):
+Skills instaladas a nivel de proyecto en `.agents/skills/` y registradas en `skills-lock.json` (versionadas):
 
 | Skill | Fuente | Uso |
 |---|---|---|
-| `conventional-commits` | `patricio0312rev/skills@conventional-commits` (521 instalaciones) | Formato de commits |
-| `github-issues` | `github/awesome-copilot@github-issues` (18K) | Creación y estructura de issues |
-| `gh-cli` | `github/awesome-copilot@gh-cli` (21K) | Uso de `gh` para issues, PR y CI |
-| `git-workflow-and-versioning` | `addyosmani/agent-skills@git-workflow-and-versioning` (79.8K) | Ramas, PR y flujo de versiones |
-| `nuxt` | `onmax/nuxt-skills@nuxt` (9.1K) | Convenciones de Nuxt 4 |
-| `nuxt-ui` | `onmax/nuxt-skills@nuxt-ui` (7.4K) | Componentes y tema de Nuxt UI |
-| `nuxt-content` | `onmax/nuxt-skills@nuxt-content` (3K) | Fase 3 |
-| `nuxt-seo` | `onmax/nuxt-skills@nuxt-seo` (3.4K) | Fase 5 |
-| `tailwind-4-docs` | `lombiq/tailwind-agent-skills@tailwind-4-docs` (19.7K) | Tailwind 4 CSS-first |
-| `vue-best-practices` | `vuejs-ai/skills@vue-best-practices` (47K) | Patrones Vue 3 |
-| `vue-testing-best-practices` | `vuejs-ai/skills@vue-testing-best-practices` (16K) | Fase 5 |
-| `frontend-design` | `anthropics/skills@frontend-design` (1.2M) | Diseño de interfaz |
-| `accessibility` | `addyosmani/web-quality-skills@accessibility` (75.5K) | Auditoría a11y |
-| `playwright-best-practices` | `currents-dev/playwright-best-practices-skill@playwright-best-practices` (113K) | Fase 5 |
+| `conventional-commits` | `patricio0312rev/skills` | Formato de commits |
+| `github-issues` | `github/awesome-copilot` | Creación y gestión de issues, labels y milestones |
+| `nuxt` | `onmax/nuxt-skills` | Convenciones de Nuxt 4 |
+| `nuxt-ui` | `onmax/nuxt-skills` | Componentes y tema de Nuxt UI 4 |
+| `tailwind-4-docs` | `lombiq/tailwind-agent-skills` | Tailwind 4 CSS-first |
+| `vue-best-practices` | `vuejs-ai/skills` | Composition API y patrones Vue 3 |
+| `frontend-design` | `anthropics/skills` | Dirección visual, evitar aspecto de plantilla |
+| `accessibility` | `addyosmani/web-quality-skills` | Auditoría WCAG 2.2 |
+| `find-skills` | `vercel-labs/skills` | Búsqueda de nuevas skills |
 
-Criterios de selección: fuente oficial o muy instalada, actualizada, sin scripts ejecutables no revisados, y sin solapamiento con otra skill ya instalada.
+Notas de instalación:
+- `gh-cli` (`github/awesome-copilot`) **no** se instaló: el CLI pide selección interactiva. `gh` ya está instalado y autenticado.
+- `tailwind-4-docs` incluye `scripts/sync_tailwind_docs.py`: clona la documentación de Tailwind y reemplaza su propio directorio de docs. No se ejecuta automáticamente; no correrlo sin revisar.
+
+Pendientes para fases posteriores (no instalar antes de su fase):
+- `nuxt-content` y `nuxt-seo` → Fases 3 y 5.
+- `vue-testing-best-practices` y `playwright-best-practices` → Fase 5.
+
+Criterios de selección: fuente oficial o muy instalada, actualizada, scripts revisados antes de versionar, y sin solapamiento con otra skill.
 
 Herramientas MCP: pendientes de evaluación. Candidatas: Nuxt MCP (`https://nuxt.com/mcp`) y Context7.
 
@@ -159,8 +164,11 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 |---|---|---|---|
 | 2026-11-28 | `build/initialize` | Scaffold Nuxt 4, tema, lint, CI, README, `docs/PROGRESS.md` | `05e36c3`, `5fc0f90`, `20cf5e1` → PR #2 (merge `1a4107c`) |
 | 2026-11-28 | `build/initialize` | Issue de Fase 0 | Issue #1 |
-| 2026-11-28 | `docs/agents-and-progress` | Creación de `AGENTS.md` y actualización de `docs/PROGRESS.md` | Pendiente |
+| 2026-11-28 | `docs/agents-and-progress` | Creación de `AGENTS.md` y actualización de `docs/PROGRESS.md` | `b4c2cfd`, `699bc14` |
+| 2026-11-28 | `docs/agents-and-progress` | Instalación de 9 skills a nivel de proyecto (sin `gh-cli`) | `.agents/skills/`, `skills-lock.json` |
+| 2026-11-28 | GitHub | Creación de labels `phase:0`–`phase:6`, `area:*`, `priority:*` y milestones `Phase 0`–`Phase 6` | Sin commit |
+| 2026-11-28 | GitHub | Issue #1 sin milestone ni label `phase:0`: el token no tiene permiso para editar issues existentes (403) | Pendiente de ajuste manual |
 
 ### Observaciones de estado
-- `.agents/` y `skills-lock.json` aparecieron tras buscar skills con `find-skills`. No están versionados; pendiente decidir si se incluyen.
-- El issue #1 tiene labels `enhancement`, `good first issue` y asignado a `MCEI-TZ`. Esto no lo aplicó el agente; el estado actual en GitHub es el de referencia.
+- El issue #1 tiene labels `enhancement`, `good first issue` y asignado a `MCEI-TZ`. No lo aplicó el agente; es el estado de referencia.
+- El token de GitHub crea labels y milestones, pero no edita issues existentes. Si se quiere que el agente los edite, hay que regenerar el token con permiso *Issues: write*.

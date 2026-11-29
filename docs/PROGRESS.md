@@ -10,13 +10,25 @@
 - **Fase 0:** cerrada. Merge en `main` vía PR #2 (`1a4107c`). Issue #1.
 - **Rama de trabajo actual:** `docs/agents-and-progress` (documentación de agentes y progreso).
 - **Base:** `main`.
-- **Pendiente antes de Fase 1:** responder el cuestionario de arquitectura y aprobar skills, labels y milestones.
+- **Cuestionario de arquitectura:** respondido (ver decisiones).
+- **Skills, labels y milestones:** aprobados y creados (ver `AGENTS.md`).
 
 ## Decisiones cerradas
 
 | Tema | Decisión |
 |---|---|
-| Idioma | Bilingüe EN/ES. **Tentativo:** inglés por defecto (`/`), español en `/es`. Confirmar en Fase 1. |
+| Idioma y URLs | Bilingüe. **Inglés por defecto** en `/`; español en `/es`. |
+| Marca | `MCEI-TZ` en header y SEO. Nombre completo en la sección Sobre mí (Fase 3). |
+| Enfoque | Backend general: APIs, bases de datos, servicios y arquitectura. |
+| Home | Hero + proyectos destacados + experiencia resumida + stack y skills + formación y certificaciones + logros y publicaciones + contacto al final. |
+| Proyectos | Caso de estudio por proyecto (página de detalle). |
+| Confidencialidad | Todo el contenido es público. Sin campo NDA por ahora. |
+| Contacto | Correo + enlaces (LinkedIn, GitHub). Sin formulario. |
+| CV | `/cv` imprimible desde navegador + `/cv.json` en JSON Resume. Sin PDF en servidor. |
+| Foto | Sin foto. Se puede añadir más adelante. |
+| Blog | No por ahora. Publicaciones solo enlazadas en Logros. |
+| Analítica | Ninguna por ahora; se decide en Fase 6. |
+| Dominio | Aún no definido; se usa la URL de Vercel mientras tanto. Decidir antes de Fase 5. |
 | Tema | Claro y oscuro disponibles. Preferencia inicial `system`, fallback `dark`. |
 | IA | **No** se implementa por ahora. Solo se deja la arquitectura preparada. |
 | Contenido | Nuxt Content v3 + Zod en Fase 3. Sin base de datos. |
@@ -79,9 +91,16 @@
 
 ## Skills y herramientas
 
-- **Instaladas:** ninguna en `.agents/` salvo `find-skills` (pendiente decidir si se versiona).
-- **Recomendadas, pendientes de aprobación:** ver `AGENTS.md` sección 6.
+- **Instaladas y versionadas** en `.agents/skills/` (`skills-lock.json`): `conventional-commits`, `github-issues`, `nuxt`, `nuxt-ui`, `tailwind-4-docs`, `vue-best-practices`, `frontend-design`, `accessibility`, `find-skills`.
+- **No instalada:** `gh-cli` (el instalador pidió selección interactiva). Se usa `gh` directamente.
+- **Pendientes por fase:** `nuxt-content`, `nuxt-seo` (Fases 3 y 5); `vue-testing-best-practices`, `playwright-best-practices` (Fase 5).
 - **MCPs:** Nuxt MCP y Context7 pendientes de evaluación.
+
+## GitHub
+
+- Labels `phase:0`–`phase:6`, `area:*` y `priority:*` creados.
+- Milestones `Phase 0`–`Phase 6` creados.
+- Issue #1: pendiente de asociar al milestone `Phase 0` y al label `phase:0`. El token actual no puede editar issues existentes (403); hacerlo manualmente o regenerar el token con *Issues: write*.
 
 ## Entorno verificado
 
@@ -116,8 +135,9 @@ pnpm typecheck
 
 ## Próximo paso
 
-1. Responder el cuestionario de arquitectura de Fase 1.
-2. Aprobar skills a instalar y labels/milestones a crear.
-3. Crear la rama de Fase 1 y el issue correspondiente con labels y asignado a `MCEI-TZ`.
+1. Publicar `docs/agents-and-progress`, abrir PR y esperar tu merge.
+2. Ajustar a mano el issue #1 (milestone `Phase 0` + label `phase:0`).
+3. Tras el merge: crear la rama de Fase 1 (`feat/phase-1-architecture`) y el issue de Fase 1 con milestone `Phase 1`, label `phase:1` y asignado a `MCEI-TZ`.
+4. Empezar con 1.2 (mapa de rutas) y 1.3 (modelo de contenido) según las decisiones de arriba.
 
 Si se interrumpe la sesión, retomar desde la primera casilla sin marcar de Fase 1.
