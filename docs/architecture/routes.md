@@ -41,10 +41,10 @@ Notas:
 
 ## Menú principal
 
-Orden en escritorio: **Proyectos · Experiencia · Stack · Formación · Logros · Sobre mí · Contacto · CV**.
+Orden en escritorio: **Proyectos · Experiencia · Stack · Formación · Logros · Sobre mí · Contacto · CV**. Los ocho elementos son visibles a la vez.
 
-- Ocho elementos son muchos para la barra de escritorio. Propuesta: mostrar los primeros cinco y agrupar *Sobre mí*, *Contacto* y *CV* en un bloque secundario a la derecha. Pendiente de confirmar con el diseño (Fase 1.6).
-- Móvil: menú desplegable tipo sheet con los ocho elementos, accesible por teclado.
+- Por ser ocho elementos, el diseño del header (Fase 1.6) debe comprobar que caben en escritorio sin solaparse; se valida en 1024 px y 1280 px.
+- Por debajo del breakpoint de escritorio: menú desplegable tipo sheet con los ocho elementos, accesible por teclado.
 - Selector de idioma junto al selector de tema.
 - Logo `MCEI-TZ` enlaza a la home del idioma actual.
 
@@ -73,9 +73,9 @@ Orden en escritorio: **Proyectos · Experiencia · Stack · Formación · Logros
 
 - Proyecto inexistente en `/projects/[slug]`: 404 real.
 - Idioma no soportado (`/fr`): 404 real.
-- Ruta de caso de estudio sin versión en español: se muestra el documento en inglés con aviso, o se responde 404 en `/es`. Decisión pendiente para Fase 4; por defecto, 404 en `/es`.
+- Los casos de estudio están solo en inglés. No se definen rutas `/es/proyectos/[slug]` por ahora; el tratamiento de proyectos en español se revisa si se traducen en el futuro.
 
-## Pendiente
+## Decisiones cerradas en esta revisión
 
-- Confirmar nombres de slugs en español (`habilidades` frente a `stack`).
-- Confirmar que las ocho entradas del menú caben en escritorio con el diseño final.
+- Menú: ocho elementos visibles en escritorio.
+- Slug en español de la página de stack: `habilidades`.

@@ -228,8 +228,19 @@ El script de validación (Fase 3) comprueba:
 
 Estas exportaciones se consumen desde las rutas definidas en `docs/architecture/routes.md`.
 
+## Alcance del MVP (datos de ejemplo)
+
+| Entidad | Cantidad | Detalle |
+|---|---|---|
+| `experience` | 2 | Un internado y un puesto actual |
+| `projects` | 2–3 | Los más importantes; se definen antes de Fase 3 |
+| `education` | Según el propietario | Formación académica |
+| `courses`, `certifications`, `achievements`, `publications` | Según el propietario | Sin mínimo |
+| `skills` | Según el propietario | Agrupadas por categoría |
+
+Los seeds de Fase 3 se escriben en inglés y en español con el mismo nombre de archivo.
+
 ## Decisiones abiertas
 
 - Confirmar si `skills.yml` necesita niveles numéricos o basta con los cuatro niveles propuestos.
 - Confirmar si `workMode` es útil para el sitio o solo para el CV.
-- Confirmar cuántas experiencias y proyectos tendrá el MVP; afecta al tamaño de los seeds de Fase 3.

@@ -70,8 +70,8 @@
 
 - [x] 1.0 Cuestionario de arquitectura respondido
 - [x] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
-- [~] 1.2 Mapa de rutas y navegación — borrador en `docs/architecture/routes.md`, pendiente de revisión
-- [~] 1.3 Modelo de contenido v1, relaciones y reglas de validación — borrador en `docs/architecture/content-model.md`, pendiente de revisión
+- [x] 1.2 Mapa de rutas y navegación — `docs/architecture/routes.md`
+- [x] 1.3 Modelo de contenido v1, relaciones y reglas de validación — `docs/architecture/content-model.md`
 - [ ] 1.4 Tokens: color, tipografía, espaciado, radios, sombras, motion
 - [ ] 1.5 Selección de fuentes e iconos; estrategia de carga
 - [ ] 1.6 Shell: header, footer, contenedor, grid, skip link
@@ -141,9 +141,11 @@ pnpm typecheck
 | Slugs ES | Traducidos: `/es/proyectos`, `/es/experiencia`, `/es/habilidades`, `/es/formacion`, `/es/logros`, `/es/sobre-mi`, `/es/contacto`, `/es/cv`. |
 | Slugs EN | `/projects`, `/experience`, `/skills`, `/education`, `/achievements`, `/about`, `/contact`, `/cv`. |
 | Agrupación | Cursos y certificaciones dentro de `/education`. Publicaciones dentro de `/achievements`. |
-| Menú | Proyectos, Experiencia, Stack, Formación, Logros, Sobre mí, Contacto, CV. |
+| Menú | Ocho elementos visibles en escritorio: Proyectos, Experiencia, Stack, Formación, Logros, Sobre mí, Contacto, CV. |
+| Proyectos | Casos de estudio solo en inglés por ahora. |
 | Contenido bilingüe | Carpetas `content/en/` y `content/es/` con los mismos nombres de archivo. Script de paridad en Fase 3. |
 | Redacción ES | Escrita por el propietario. |
+| MVP | Experiencia: 2 (internado y puesto actual). Proyectos: 2–3, los más importantes. |
 
 ## Próximo paso
 
