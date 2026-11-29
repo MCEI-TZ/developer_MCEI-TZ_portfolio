@@ -180,7 +180,7 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 | 2026-11-29 | `feat/phase-1-architecture` | Rutas (1.2) y modelo de contenido (1.3) | `ce93ff7` |
 | 2026-11-29 | `feat/phase-1-architecture` | `@nuxtjs/i18n` 10.7.0, ADR 0001 | `0ccbca3` |
 | 2026-11-29 | Global OpenCode | MCPs `nuxt` (conectado) y `context7` (OAuth pendiente) | Sin commit |
-| 2026-11-29 | `feat/phase-1-architecture` | Tokens en capas (1.4) y documentación de diseño | Pendiente de commit |
+| 2026-11-29 | `feat/phase-1-architecture` | Tokens en capas (1.4) y documentación de diseño | `800da87` |
 
 ### Observaciones de estado
 - El issue #1 conserva sus labels originales (`enhancement`, `good first issue`), a los que se añadió `phase:0`.
