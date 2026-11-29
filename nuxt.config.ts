@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxtjs/i18n'],
 
   i18n: {
+    baseUrl: 'http://localhost:3000',
     defaultLocale: 'en',
     strategy: 'prefix_except_default',
     locales: [

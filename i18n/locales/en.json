@@ -11,6 +11,82 @@
   },
   "site": {
     "skipToContent": "Skip to content",
-    "home": "MCEI-TZ — Home"
+    "home": "MCEI-TZ — Home",
+    "footerNote": "Backend engineer portfolio"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Backend engineer",
+      "title": "Systems that stay quiet under load.",
+      "description": "I design and maintain backend services where correctness, observability, and performance matter more than novelty.",
+      "ctaProjects": "View projects",
+      "ctaContact": "Contact",
+      "statusNow": "Now",
+      "statusNowValue": "Building backend systems",
+      "statusFocus": "Focus",
+      "statusFocusValue": "APIs, data pipelines, reliability",
+      "statusAvailability": "Availability",
+      "statusAvailabilityValue": "Open to opportunities"
+    },
+    "sections": {
+      "projects": {
+        "title": "Projects",
+        "description": "Selected work with engineering context."
+      },
+      "experience": {
+        "title": "Experience",
+        "description": "Roles and responsibilities over time."
+      },
+      "skills": {
+        "title": "Stack",
+        "description": "Tools I use to design, build, and operate systems."
+      },
+      "education": {
+        "title": "Education",
+        "description": "Formal education and certifications."
+      },
+      "achievements": {
+        "title": "Achievements",
+        "description": "Awards, talks, and publications."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Let's build something reliable."
+      }
+    }
+  },
+  "pages": {
+    "projects": {
+      "title": "Projects",
+      "description": "Selected backend work."
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "Professional trajectory."
+    },
+    "skills": {
+      "title": "Stack",
+      "description": "Technologies and tools."
+    },
+    "education": {
+      "title": "Education",
+      "description": "Academic background and certifications."
+    },
+    "achievements": {
+      "title": "Achievements",
+      "description": "Awards, talks, and publications."
+    },
+    "about": {
+      "title": "About",
+      "description": "Who I am and how I work."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to reach me."
+    },
+    "cv": {
+      "title": "CV",
+      "description": "Printable résumé and JSON Resume export."
+    }
   }
 }
