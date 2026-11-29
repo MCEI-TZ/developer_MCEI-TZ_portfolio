@@ -43,6 +43,7 @@
 | Fuentes | **Self-hosted** en `public/fonts/`; sin peticiones externas en runtime. |
 | Iconos | Lucide para interfaz y Simple Icons para logos de tecnología. |
 | Header | Sticky tipo toolbar: menú izquierda, logo centro, acciones derecha; nav reducida en escritorio. |
+| Selector de idioma | Dropdown alineado a la derecha; usa `SwitchLocalePathLink` en un slot personalizado y conserva la ruta actual. |
 | Drawer | Lateral izquierdo, con los ocho enlaces del mapa y iconos Lucide. |
 | Proyectos | Tarjetas editoriales a dos columnas. |
 | Experiencia | Tarjetas apiladas a dos columnas. |
@@ -108,16 +109,18 @@
 
 - **Instaladas y versionadas** en `.agents/skills/` (`skills-lock.json`): `conventional-commits`, `github-issues`, `nuxt`, `nuxt-ui`, `tailwind-4-docs`, `vue-best-practices`, `frontend-design`, `accessibility`, `find-skills`.
 - **No instalada:** `gh-cli` (el instalador pidió selección interactiva). Se usa `gh` directamente.
-- **Pendientes por fase:** `nuxt-content`, `nuxt-seo` (Fases 3 y 5); `vue-testing-best-practices`, `playwright-best-practices` (Fase 5).
-### MCPs (configuración global de OpenCode)
+- **Eliminadas el 2026-11-29:** `webapp-testing` y `playwright-best-practices` porque no son necesarias para la fase de diseño. Se reevaluarán en Fase 5.
+- **Pendientes por fase:** `nuxt-content`, `nuxt-seo` (Fases 3 y 5).
+- **MCPs:** `nuxt`, `context7` y `playwright` configurados. Playwright MCP fijado a `0.0.86`.
+### MCPs (configurados en OpenCode)
 
-| MCP | Endpoint | Estado | Notas |
+| MCP | Ubicación | Estado | Notas |
 |---|---|---|---|
-| `nuxt` | `https://nuxt.com/mcp` | Conectado | Docs oficiales de Nuxt, módulos alojados en nuxt.com, changelogs. Sin autenticación. |
-| `context7` | `https://mcp.context7.com/mcp/oauth` | **Pendiente de inicio de sesión** | Requiere OAuth: abrir `/mcps` en la TUI, seleccionar `context7` y autenticarse. |
+| `nuxt` | Global | Conectado | Docs oficiales de Nuxt, módulos alojados en nuxt.com, changelogs. Sin autenticación. |
+| `context7` | Global | Conectado | OAuth activo. Docs de librerías externas. |
+| `playwright` | Proyecto (`opencode.json`) | Conectado | Versión fijada `0.0.86`. Usar en diseño y UI para snapshots, screenshots, viewport y consola. |
 
-Notas para el futuro (no activar antes de su fase):
-- **Playwright MCP:** añadir en Fase 2 para revisar la UI en navegador real (360, 768, 1024 y 1440 px, teclado y contraste). Activarlo solo durante trabajo de interfaz por su coste de contexto.
+Notas para el futuro:
 - **Vercel MCP:** evaluar en Fase 6 para logs y previews, cuando el proyecto esté conectado.
 - **GitHub MCP:** no se usará; `gh` ya cubre issues, PR y CI.
 
