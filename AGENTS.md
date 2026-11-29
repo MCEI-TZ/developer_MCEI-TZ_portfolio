@@ -19,6 +19,7 @@ Léelo antes de tocar cualquier archivo.
 4. No inventar datos profesionales: experiencia, fechas, certificaciones o tecnologías solo si el usuario las proporciona.
 5. Accesibilidad y rendimiento son requisitos, no extras.
 6. Cambios pequeños, verificables y en una sola intención por commit.
+7. **Siempre preguntar antes de implementar.** Antes de ejecutar cualquier petición, hacer la mayor cantidad de preguntas útiles para refinar el resultado: paleta, tipografía, estructura, componentes, contenido, interacción y detalles visuales. No asumir preferencias del usuario ni resolverlas por defecto sin confirmar.
 
 ## 3. Reglas de trabajo
 
