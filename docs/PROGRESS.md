@@ -10,7 +10,8 @@
 - **Fase 1:** cerrada. PR #5 fusionado en `main` (`eeec998`). Issue #4 cerrado.
 - **Fase 0:** cerrada. PR #2 fusionado en `main` (`1a4107c`). Issue #1 con milestone `Phase 0` y labels `phase:0`.
 - **Documentación de agentes:** PR #3 fusionado en `main` (`4cbbc15`). Rama borrada.
-- **Rama de trabajo actual:** `feat/phase-2-design`, desde `fix/i18n-locale-switcher` (`19fc8ca`).
+- **Rama de trabajo actual:** `feat/phase-2-design`, desde `fix/i18n-locale-switcher` (`19fc8ca`) con `main` (`a09e466`) ya mergeado.
+- **PR de i18n:** #6 fusionado en `main` (`a09e466`). Rama `fix/i18n-locale-switcher` borrada.
 - **Issue de Fase 2:** #7 (milestone `Phase 2`, labels `enhancement`, `phase:2`, `area:ui`, `accessibility`, asignado a `MCEI-TZ`).
 
 ## Decisiones cerradas
