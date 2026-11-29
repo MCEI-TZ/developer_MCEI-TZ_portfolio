@@ -165,7 +165,8 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 | 2026-11-28 | `build/initialize` | Scaffold Nuxt 4, tema, lint, CI, README, `docs/PROGRESS.md` | `05e36c3`, `5fc0f90`, `20cf5e1` → PR #2 (merge `1a4107c`) |
 | 2026-11-28 | `build/initialize` | Issue de Fase 0 | Issue #1 |
 | 2026-11-28 | `docs/agents-and-progress` | Creación de `AGENTS.md` y actualización de `docs/PROGRESS.md` | `b4c2cfd`, `699bc14` |
-| 2026-11-28 | `docs/agents-and-progress` | Instalación de 9 skills a nivel de proyecto (sin `gh-cli`) | `.agents/skills/`, `skills-lock.json` |
+| 2026-11-28 | `docs/agents-and-progress` | Instalación de 9 skills a nivel de proyecto (sin `gh-cli`) | `3f1a039` |
+| 2026-11-28 | `docs/agents-and-progress` | Decisiones de Fase 1 en `docs/PROGRESS.md` y estado de GitHub | `decafc1` |
 | 2026-11-28 | GitHub | Creación de labels `phase:0`–`phase:6`, `area:*`, `priority:*` y milestones `Phase 0`–`Phase 6` | Sin commit |
 | 2026-11-28 | GitHub | Issue #1 sin milestone ni label `phase:0`: el token no tiene permiso para editar issues existentes (403) | Pendiente de ajuste manual |
 
