@@ -1,0 +1,93 @@
+{
+  "nav": {
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "skills": "Stack",
+    "education": "Formación",
+    "achievements": "Logros",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "cv": "CV"
+  },
+  "site": {
+    "skipToContent": "Ir al contenido",
+    "home": "MCEI-TZ — Inicio",
+    "menu": "Menú",
+    "footerNote": "Portafolio de ingeniero backend"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Ingeniero backend",
+      "title": "Sistemas que se mantienen estables bajo carga.",
+      "description": "Diseño y mantengo servicios backend donde la corrección, la observabilidad y el rendimiento importan más que la novedad.",
+      "ctaProjects": "Ver proyectos",
+      "ctaContact": "Contacto",
+      "statusNow": "Ahora",
+      "statusNowValue": "Construyendo sistemas backend",
+      "statusFocus": "Enfoque",
+      "statusFocusValue": "APIs, pipelines de datos, fiabilidad",
+      "statusAvailability": "Disponibilidad",
+      "statusAvailabilityValue": "Abierto a oportunidades"
+    },
+    "sections": {
+      "projects": {
+        "title": "Proyectos",
+        "description": "Trabajo seleccionado con contexto de ingeniería."
+      },
+      "experience": {
+        "title": "Experiencia",
+        "description": "Roles y responsabilidades a lo largo del tiempo."
+      },
+      "skills": {
+        "title": "Stack",
+        "description": "Herramientas que uso para diseñar, construir y operar sistemas."
+      },
+      "education": {
+        "title": "Formación",
+        "description": "Educación formal y certificaciones."
+      },
+      "achievements": {
+        "title": "Logros",
+        "description": "Premios, charlas y publicaciones."
+      },
+      "contact": {
+        "title": "Contacto",
+        "description": "Construyamos algo confiable."
+      }
+    }
+  },
+  "pages": {
+    "projects": {
+      "title": "Proyectos",
+      "description": "Trabajo backend seleccionado."
+    },
+    "experience": {
+      "title": "Experiencia",
+      "description": "Trayectoria profesional."
+    },
+    "skills": {
+      "title": "Stack",
+      "description": "Tecnologías y herramientas."
+    },
+    "education": {
+      "title": "Formación",
+      "description": "Formación académica y certificaciones."
+    },
+    "achievements": {
+      "title": "Logros",
+      "description": "Premios, charlas y publicaciones."
+    },
+    "about": {
+      "title": "Sobre mí",
+      "description": "Quién soy y cómo trabajo."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Cómo contactarme."
+    },
+    "cv": {
+      "title": "CV",
+      "description": "Currículum imprimible y exportación JSON Resume."
+    }
+  }
+}

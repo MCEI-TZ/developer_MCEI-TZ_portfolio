@@ -2,16 +2,18 @@
 
 > Memoria de trabajo del proyecto. Actualizar al cerrar cada tarea.
 > Reglas para agentes: ver `AGENTS.md`.
-> Última actualización: 2026-11-28
+> Última actualización: 2026-11-29
 
 ## Estado actual
 
-- **Fase activa:** 1 — Arquitectura y diseño (en preparación; sin implementación todavía).
-- **Fase 0:** cerrada. Merge en `main` vía PR #2 (`1a4107c`). Issue #1.
-- **Rama de trabajo actual:** `docs/agents-and-progress` (documentación de agentes y progreso).
-- **Base:** `main`.
-- **Cuestionario de arquitectura:** respondido (ver decisiones).
+- **Fase activa:** 1 — Arquitectura y diseño (refinada y lista para PR).
+- **Fase 0:** cerrada. PR #2 fusionado en `main` (`1a4107c`). Issue #1 con milestone `Phase 0` y labels `phase:0`.
+- **Documentación de agentes:** PR #3 fusionado en `main` (`4cbbc15`). Rama borrada.
+- **Rama de trabajo actual:** `feat/phase-1-architecture`, desde `main` (`4cbbc15`).
+- **Issue de Fase 1:** #4 (milestone `Phase 1`, labels `enhancement`, `phase:1`, `area:ui`, `area:content`, asignado a `MCEI-TZ`).
+- **Cuestionario de arquitectura:** respondido y refinado con preguntas de diseño.
 - **Skills, labels y milestones:** aprobados y creados (ver `AGENTS.md`).
+- **PR de Fase 1:** #5 abierto, con refinamientos pendientes de push.
 
 ## Decisiones cerradas
 
@@ -36,7 +38,18 @@
 | Node | 24 (`.nvmrc`), `engines >=22.12.0`. |
 | Gestor | pnpm 11.23.0 fijado con `packageManager`. |
 | Estilos | Tailwind 4 CSS-first + tokens Nuxt UI en `app/assets/css/main.css`. |
-| Iconos | `@iconify-json/lucide` local; sin descargas en runtime. |
+| Paleta | **Verde tecnológico** (`brand` 50–950) como primaria; `sky` secundaria; `slate` neutra. |
+| Tipografía | Geist (cuerpo), Audiowide (titulares y logo), Silkscreen (etiquetas técnicas), JetBrains Mono (metadatos). |
+| Fuentes | **Self-hosted** en `public/fonts/`; sin peticiones externas en runtime. |
+| Iconos | Lucide para interfaz y Simple Icons para logos de tecnología. |
+| Header | Sticky tipo toolbar: menú izquierda, logo centro, acciones derecha; nav reducida en escritorio. |
+| Drawer | Lateral izquierdo, con los ocho enlaces del mapa y iconos Lucide. |
+| Proyectos | Tarjetas editoriales a dos columnas. |
+| Experiencia | Tarjetas apiladas a dos columnas. |
+| Skills | Badges con icono + texto, agrupados por categoría. |
+| Footer | Minimalista. |
+| Motion | Interactiva, con hover sutil y `prefers-reduced-motion`. |
+| VT323 | Conservada en el repo para un futuro estilo terminal; no se usa todavía. |
 | Flujo Git | Ramas `<tipo>/<descripcion>`, Conventional Commits, PR a `main`, merge solo con aprobación. |
 | Issues | Asignado a `MCEI-TZ`, con labels y milestone por fase. |
 
@@ -60,24 +73,26 @@
 
 - `pnpm-workspace.yaml` incluye `allowBuilds` para `esbuild` y `vue-demi`.
 - `@iconify-json/lucide` se añadió para empaquetar iconos localmente; evita el timeout de Iconify en preview.
-- `@nuxt/fonts` descarga Geist, Instrument Serif y JetBrains Mono en build y las sirve desde el bundle.
-- La home es un placeholder deliberado; no hay contenido profesional ni diseño final.
+- `@nuxt/fonts` genera los `@font-face` en build y sirve las fuentes desde `/fonts/…`.
+- `VT323` se conserva en `public/fonts/` para un futuro tema terminal, pero no está conectada.
+- Contraste verificado: `brand-900` sobre fondo claro ≈ 5.21:1; `brand-400` sobre fondo oscuro ≈ 11.49:1.
+- Los componentes en subcarpetas se usan con prefijo (`LayoutSiteHeader`, `SiteSectionHeading`); se corrigió el layout y las páginas tras detectarlo en runtime.
 - Advertencias no bloqueantes: `NDT_DEP_0005` (Nuxt DevTools) y `css.devSourcemap` deprecado.
 - Advertencia de CI: `actions/checkout@v4`, `actions/setup-node@v4` y `pnpm/action-setup@v4` usan Node 20; revisar actualización en Fase 6.
 
 ## Fase 1 — Arquitectura y diseño (en preparación)
 
-- [ ] 1.0 Cuestionario de arquitectura respondido
-- [ ] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
-- [ ] 1.2 Mapa de rutas y navegación
-- [ ] 1.3 Modelo de contenido v1, relaciones y reglas de validación
-- [ ] 1.4 Tokens: color, tipografía, espaciado, radios, sombras, motion
-- [ ] 1.5 Selección de fuentes e iconos; estrategia de carga
-- [ ] 1.6 Shell: header, footer, contenedor, grid, skip link
-- [ ] 1.7 Inventario de componentes y estados
-- [ ] 1.8 Wireframe y prototipo visual de home
-- [ ] 1.9 Baseline de accesibilidad y contraste
-- [ ] 1.10 ADRs: rendering, contenido, estilos, i18n, testing
+- [x] 1.0 Cuestionario de arquitectura respondido
+- [x] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
+- [x] 1.2 Mapa de rutas y navegación — `docs/architecture/routes.md`
+- [x] 1.3 Modelo de contenido v1, relaciones y reglas de validación — `docs/architecture/content-model.md`
+- [x] 1.4 Tokens: color, tipografía, espaciado, radios, motion — `docs/architecture/design-tokens.md` y `main.css` en capas (sin sombras por ahora)
+- [x] 1.5 Selección de fuentes e iconos; estrategia de carga — `docs/architecture/typography-and-icons.md`
+- [x] 1.6 Shell: header, footer, contenedor, grid, skip link — `app/layouts/default.vue` y `app/components/layout/`
+- [x] 1.7 Inventario de componentes y estados — `docs/architecture/components.md`
+- [x] 1.8 Wireframe y prototipo visual de home — `docs/architecture/home-wireframe.md` y `app/pages/index.vue`
+- [x] 1.9 Baseline de accesibilidad y contraste — `docs/architecture/accessibility.md`
+- [x] 1.10 ADRs: rendering, contenido, estilos, i18n, testing — `docs/adr/0001` a `0005`
 
 **Criterio de cierre:** prototipo de home aprobado, tokens implementados, shell navegable, ADRs escritos. Sin contenido final.
 
@@ -94,13 +109,23 @@
 - **Instaladas y versionadas** en `.agents/skills/` (`skills-lock.json`): `conventional-commits`, `github-issues`, `nuxt`, `nuxt-ui`, `tailwind-4-docs`, `vue-best-practices`, `frontend-design`, `accessibility`, `find-skills`.
 - **No instalada:** `gh-cli` (el instalador pidió selección interactiva). Se usa `gh` directamente.
 - **Pendientes por fase:** `nuxt-content`, `nuxt-seo` (Fases 3 y 5); `vue-testing-best-practices`, `playwright-best-practices` (Fase 5).
-- **MCPs:** Nuxt MCP y Context7 pendientes de evaluación.
+### MCPs (configuración global de OpenCode)
+
+| MCP | Endpoint | Estado | Notas |
+|---|---|---|---|
+| `nuxt` | `https://nuxt.com/mcp` | Conectado | Docs oficiales de Nuxt, módulos alojados en nuxt.com, changelogs. Sin autenticación. |
+| `context7` | `https://mcp.context7.com/mcp/oauth` | **Pendiente de inicio de sesión** | Requiere OAuth: abrir `/mcps` en la TUI, seleccionar `context7` y autenticarse. |
+
+Notas para el futuro (no activar antes de su fase):
+- **Playwright MCP:** añadir en Fase 2 para revisar la UI en navegador real (360, 768, 1024 y 1440 px, teclado y contraste). Activarlo solo durante trabajo de interfaz por su coste de contexto.
+- **Vercel MCP:** evaluar en Fase 6 para logs y previews, cuando el proyecto esté conectado.
+- **GitHub MCP:** no se usará; `gh` ya cubre issues, PR y CI.
 
 ## GitHub
 
 - Labels `phase:0`–`phase:6`, `area:*` y `priority:*` creados.
 - Milestones `Phase 0`–`Phase 6` creados.
-- Issue #1: pendiente de asociar al milestone `Phase 0` y al label `phase:0`. El token actual no puede editar issues existentes (403); hacerlo manualmente o regenerar el token con *Issues: write*.
+- Issue #1: asociado al milestone `Phase 0` con label `phase:0`. El token ya permite editar issues, labels y milestones.
 
 ## Entorno verificado
 
@@ -133,11 +158,27 @@ pnpm typecheck
 - [ ] **Hito 5:** tests, accesibilidad, SEO, rendimiento y seguridad verificados.
 - [ ] **Hito 6:** producción en Vercel, dominio, analítica y mantenimiento.
 
+## Decisiones de arquitectura (Fase 1)
+
+| Tema | Decisión |
+|---|---|
+| Slugs ES | Traducidos: `/es/proyectos`, `/es/experiencia`, `/es/habilidades`, `/es/formacion`, `/es/logros`, `/es/sobre-mi`, `/es/contacto`, `/es/cv`. |
+| Slugs EN | `/projects`, `/experience`, `/skills`, `/education`, `/achievements`, `/about`, `/contact`, `/cv`. |
+| Agrupación | Cursos y certificaciones dentro de `/education`. Publicaciones dentro de `/achievements`. |
+| Menú | Ocho elementos visibles en escritorio: Proyectos, Experiencia, Stack, Formación, Logros, Sobre mí, Contacto, CV. |
+| Proyectos | Casos de estudio solo en inglés por ahora. |
+| Contenido bilingüe | Carpetas `content/en/` y `content/es/` con los mismos nombres de archivo. Script de paridad en Fase 3. |
+| Redacción ES | Escrita por el propietario. |
+| i18n | `@nuxtjs/i18n` 10.7.0 adelantado a Fase 1. Ver `docs/adr/0001-i18n-with-nuxt-i18n.md`. |
+| Paleta | Por defecto: `emerald` (primario), `sky` (secundario), `slate` (neutro). Alternativas A, B y C quedan como opción futura. |
+| Temas estacionales | Idea registrada para después del lanzamiento (Navidad, Día de Muertos, Halloween). No se implementa en el MVP. Ver `docs/architecture/design-tokens.md`. |
+| Autenticación MCP | Context7 con OAuth (`https://mcp.context7.com/mcp/oauth`). Sin API key en el repo. |
+| MVP | Experiencia: 2 (internado y puesto actual). Proyectos: 2–3, los más importantes. |
+
 ## Próximo paso
 
-1. Publicar `docs/agents-and-progress`, abrir PR y esperar tu merge.
-2. Ajustar a mano el issue #1 (milestone `Phase 0` + label `phase:0`).
-3. Tras el merge: crear la rama de Fase 1 (`feat/phase-1-architecture`) y el issue de Fase 1 con milestone `Phase 1`, label `phase:1` y asignado a `MCEI-TZ`.
-4. Empezar con 1.2 (mapa de rutas) y 1.3 (modelo de contenido) según las decisiones de arriba.
+1. Verificar lint, typecheck y build con los cambios de Fase 1.
+2. Publicar la rama, abrir PR y esperar revisión.
+3. Tras el merge, iniciar Fase 2 con la interfaz real sobre este shell y este modelo de contenido.
 
 Si se interrumpe la sesión, retomar desde la primera casilla sin marcar de Fase 1.

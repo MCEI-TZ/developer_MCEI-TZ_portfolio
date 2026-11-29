@@ -19,6 +19,7 @@ Léelo antes de tocar cualquier archivo.
 4. No inventar datos profesionales: experiencia, fechas, certificaciones o tecnologías solo si el usuario las proporciona.
 5. Accesibilidad y rendimiento son requisitos, no extras.
 6. Cambios pequeños, verificables y en una sola intención por commit.
+7. **Siempre preguntar antes de implementar.** Antes de ejecutar cualquier petición, hacer la mayor cantidad de preguntas útiles para refinar el resultado: paleta, tipografía, estructura, componentes, contenido, interacción y detalles visuales. No asumir preferencias del usuario ni resolverlas por defecto sin confirmar.
 
 ## 3. Reglas de trabajo
 
@@ -138,7 +139,11 @@ Pendientes para fases posteriores (no instalar antes de su fase):
 
 Criterios de selección: fuente oficial o muy instalada, actualizada, scripts revisados antes de versionar, y sin solapamiento con otra skill.
 
-Herramientas MCP: pendientes de evaluación. Candidatas: Nuxt MCP (`https://nuxt.com/mcp`) y Context7.
+Herramientas MCP configuradas en global (`~/.config/opencode/opencode.json`):
+- `nuxt` (`https://nuxt.com/mcp`): conectado. Usarlo antes que la búsqueda web para cualquier API de Nuxt.
+- `context7` (`https://mcp.context7.com/mcp/oauth`): requiere OAuth. Usarlo para librerías fuera de nuxt.com, como `@nuxtjs/i18n`, Tailwind, Zod, Vitest y Playwright.
+
+Pendientes por fase: Playwright MCP en Fase 2 y Vercel MCP en Fase 6. Ver `docs/PROGRESS.md`.
 
 ## 7. Qué NO hacer sin preguntar
 
@@ -168,8 +173,17 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 | 2026-11-28 | `docs/agents-and-progress` | Instalación de 9 skills a nivel de proyecto (sin `gh-cli`) | `3f1a039` |
 | 2026-11-28 | `docs/agents-and-progress` | Decisiones de Fase 1 en `docs/PROGRESS.md` y estado de GitHub | `decafc1` |
 | 2026-11-28 | GitHub | Creación de labels `phase:0`–`phase:6`, `area:*`, `priority:*` y milestones `Phase 0`–`Phase 6` | Sin commit |
-| 2026-11-28 | GitHub | Issue #1 sin milestone ni label `phase:0`: el token no tiene permiso para editar issues existentes (403) | Pendiente de ajuste manual |
+| 2026-11-28 | GitHub | Issue #1 sin milestone ni label `phase:0` (el token daba 403 al editar) | Resuelto: milestone `Phase 0` y label `phase:0` añadidos |
+| 2026-11-29 | `main` | Merge del PR #3 (docs de agentes y skills) | `4cbbc15` |
+| 2026-11-29 | GitHub | Borrada la rama `docs/agents-and-progress` (contenido idéntico a `main`) | Sin commit |
+| 2026-11-29 | GitHub | Issue de Fase 1 con milestone, labels y asignado | Issue #4 |
+| 2026-11-29 | `feat/phase-1-architecture` | Rama creada desde `main` para Fase 1 | `c872d44` |
+| 2026-11-29 | `feat/phase-1-architecture` | Rutas (1.2) y modelo de contenido (1.3) | `ce93ff7` |
+| 2026-11-29 | `feat/phase-1-architecture` | `@nuxtjs/i18n` 10.7.0, ADR 0001 | `0ccbca3` |
+| 2026-11-29 | Global OpenCode | MCPs `nuxt` (conectado) y `context7` (OAuth pendiente) | Sin commit |
+| 2026-11-29 | `feat/phase-1-architecture` | Tokens en capas (1.4) y documentación de diseño | `800da87` |
+| 2026-11-29 | `feat/phase-1-architecture` | Tipografía, shell, inventario de componentes, wireframe de home, baseline de accesibilidad y ADRs 1.5–1.10 | `f633dc9` |
 
 ### Observaciones de estado
-- El issue #1 tiene labels `enhancement`, `good first issue` y asignado a `MCEI-TZ`. No lo aplicó el agente; es el estado de referencia.
-- El token de GitHub crea labels y milestones, pero no edita issues existentes. Si se quiere que el agente los edite, hay que regenerar el token con permiso *Issues: write*.
+- El issue #1 conserva sus labels originales (`enhancement`, `good first issue`), a los que se añadió `phase:0`.
+- El token de GitHub ya permite crear y editar issues, labels y milestones. Confirmado el 2026-11-29.
