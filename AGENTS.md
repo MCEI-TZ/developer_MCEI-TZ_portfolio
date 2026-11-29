@@ -132,6 +132,7 @@ Skills instaladas a nivel de proyecto en `.agents/skills/` y registradas en `ski
 Notas de instalación:
 - `gh-cli` (`github/awesome-copilot`) **no** se instaló: el CLI pide selección interactiva. `gh` ya está instalado y autenticado.
 - `tailwind-4-docs` incluye `scripts/sync_tailwind_docs.py`: clona la documentación de Tailwind y reemplaza su propio directorio de docs. No se ejecuta automáticamente; no correrlo sin revisar.
+- `webapp-testing` y `playwright-best-practices` se eliminaron el 2026-11-29. No son necesarias para diseño; reevaluar en Fase 5.
 
 Pendientes para fases posteriores (no instalar antes de su fase):
 - `nuxt-content` y `nuxt-seo` → Fases 3 y 5.
@@ -139,11 +140,12 @@ Pendientes para fases posteriores (no instalar antes de su fase):
 
 Criterios de selección: fuente oficial o muy instalada, actualizada, scripts revisados antes de versionar, y sin solapamiento con otra skill.
 
-Herramientas MCP configuradas en global (`~/.config/opencode/opencode.json`):
-- `nuxt` (`https://nuxt.com/mcp`): conectado. Usarlo antes que la búsqueda web para cualquier API de Nuxt.
-- `context7` (`https://mcp.context7.com/mcp/oauth`): requiere OAuth. Usarlo para librerías fuera de nuxt.com, como `@nuxtjs/i18n`, Tailwind, Zod, Vitest y Playwright.
+Herramientas MCP configuradas:
+- `nuxt` (`https://nuxt.com/mcp`, global): conectado. Usarlo antes que la búsqueda web para cualquier API de Nuxt.
+- `context7` (`https://mcp.context7.com/mcp/oauth`, global): conectado. Usarlo para librerías fuera de nuxt.com, como `@nuxtjs/i18n`, Tailwind, Zod, Vitest y Playwright.
+- `playwright` (`@playwright/mcp@0.0.86`, proyecto): conectado. Usarlo en diseño y UI para snapshots, screenshots, viewport y consola.
 
-Pendientes por fase: Playwright MCP en Fase 2 y Vercel MCP en Fase 6. Ver `docs/PROGRESS.md`.
+Pendientes por fase: Vercel MCP en Fase 6. Ver `docs/PROGRESS.md`.
 
 ## 7. Qué NO hacer sin preguntar
 
