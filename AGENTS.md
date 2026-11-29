@@ -138,7 +138,11 @@ Pendientes para fases posteriores (no instalar antes de su fase):
 
 Criterios de selección: fuente oficial o muy instalada, actualizada, scripts revisados antes de versionar, y sin solapamiento con otra skill.
 
-Herramientas MCP: pendientes de evaluación. Candidatas: Nuxt MCP (`https://nuxt.com/mcp`) y Context7.
+Herramientas MCP configuradas en global (`~/.config/opencode/opencode.json`):
+- `nuxt` (`https://nuxt.com/mcp`): conectado. Usarlo antes que la búsqueda web para cualquier API de Nuxt.
+- `context7` (`https://mcp.context7.com/mcp/oauth`): requiere OAuth. Usarlo para librerías fuera de nuxt.com, como `@nuxtjs/i18n`, Tailwind, Zod, Vitest y Playwright.
+
+Pendientes por fase: Playwright MCP en Fase 2 y Vercel MCP en Fase 6. Ver `docs/PROGRESS.md`.
 
 ## 7. Qué NO hacer sin preguntar
 
@@ -172,7 +176,11 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 | 2026-11-29 | `main` | Merge del PR #3 (docs de agentes y skills) | `4cbbc15` |
 | 2026-11-29 | GitHub | Borrada la rama `docs/agents-and-progress` (contenido idéntico a `main`) | Sin commit |
 | 2026-11-29 | GitHub | Issue de Fase 1 con milestone, labels y asignado | Issue #4 |
-| 2026-11-29 | `feat/phase-1-architecture` | Rama creada desde `main` para Fase 1 | Sin commit todavía |
+| 2026-11-29 | `feat/phase-1-architecture` | Rama creada desde `main` para Fase 1 | `c872d44` |
+| 2026-11-29 | `feat/phase-1-architecture` | Rutas (1.2) y modelo de contenido (1.3) | `ce93ff7` |
+| 2026-11-29 | `feat/phase-1-architecture` | `@nuxtjs/i18n` 10.7.0, ADR 0001 | `0ccbca3` |
+| 2026-11-29 | Global OpenCode | MCPs `nuxt` (conectado) y `context7` (OAuth pendiente) | Sin commit |
+| 2026-11-29 | `feat/phase-1-architecture` | Tokens en capas (1.4) y documentación de diseño | Pendiente de commit |
 
 ### Observaciones de estado
 - El issue #1 conserva sus labels originales (`enhancement`, `good first issue`), a los que se añadió `phase:0`.

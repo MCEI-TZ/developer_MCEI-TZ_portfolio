@@ -72,7 +72,7 @@
 - [x] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
 - [x] 1.2 Mapa de rutas y navegación — `docs/architecture/routes.md`
 - [x] 1.3 Modelo de contenido v1, relaciones y reglas de validación — `docs/architecture/content-model.md`
-- [ ] 1.4 Tokens: color, tipografía, espaciado, radios, sombras, motion
+- [x] 1.4 Tokens: color, tipografía, espaciado, radios, motion — `docs/architecture/design-tokens.md` y `main.css` en capas (sin sombras por ahora)
 - [ ] 1.5 Selección de fuentes e iconos; estrategia de carga
 - [ ] 1.6 Shell: header, footer, contenedor, grid, skip link
 - [ ] 1.7 Inventario de componentes y estados
@@ -95,7 +95,17 @@
 - **Instaladas y versionadas** en `.agents/skills/` (`skills-lock.json`): `conventional-commits`, `github-issues`, `nuxt`, `nuxt-ui`, `tailwind-4-docs`, `vue-best-practices`, `frontend-design`, `accessibility`, `find-skills`.
 - **No instalada:** `gh-cli` (el instalador pidió selección interactiva). Se usa `gh` directamente.
 - **Pendientes por fase:** `nuxt-content`, `nuxt-seo` (Fases 3 y 5); `vue-testing-best-practices`, `playwright-best-practices` (Fase 5).
-- **MCPs:** Nuxt MCP y Context7 pendientes de evaluación.
+### MCPs (configuración global de OpenCode)
+
+| MCP | Endpoint | Estado | Notas |
+|---|---|---|---|
+| `nuxt` | `https://nuxt.com/mcp` | Conectado | Docs oficiales de Nuxt, módulos alojados en nuxt.com, changelogs. Sin autenticación. |
+| `context7` | `https://mcp.context7.com/mcp/oauth` | **Pendiente de inicio de sesión** | Requiere OAuth: abrir `/mcps` en la TUI, seleccionar `context7` y autenticarse. |
+
+Notas para el futuro (no activar antes de su fase):
+- **Playwright MCP:** añadir en Fase 2 para revisar la UI en navegador real (360, 768, 1024 y 1440 px, teclado y contraste). Activarlo solo durante trabajo de interfaz por su coste de contexto.
+- **Vercel MCP:** evaluar en Fase 6 para logs y previews, cuando el proyecto esté conectado.
+- **GitHub MCP:** no se usará; `gh` ya cubre issues, PR y CI.
 
 ## GitHub
 
@@ -146,8 +156,9 @@ pnpm typecheck
 | Contenido bilingüe | Carpetas `content/en/` y `content/es/` con los mismos nombres de archivo. Script de paridad en Fase 3. |
 | Redacción ES | Escrita por el propietario. |
 | i18n | `@nuxtjs/i18n` 10.7.0 adelantado a Fase 1. Ver `docs/adr/0001-i18n-with-nuxt-i18n.md`. |
-| Paleta | Pendiente de elegir entre las tres propuestas (A verde tecnológico, B verde esmeralda editorial, C menta y azul claro). |
-| Temas estacionales | Idea registrada para más adelante. No se implementa en el MVP. |
+| Paleta | Por defecto: `emerald` (primario), `sky` (secundario), `slate` (neutro). Alternativas A, B y C quedan como opción futura. |
+| Temas estacionales | Idea registrada para después del lanzamiento (Navidad, Día de Muertos, Halloween). No se implementa en el MVP. Ver `docs/architecture/design-tokens.md`. |
+| Autenticación MCP | Context7 con OAuth (`https://mcp.context7.com/mcp/oauth`). Sin API key en el repo. |
 | MVP | Experiencia: 2 (internado y puesto actual). Proyectos: 2–3, los más importantes. |
 
 ## Próximo paso
