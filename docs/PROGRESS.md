@@ -6,10 +6,11 @@
 
 ## Estado actual
 
-- **Fase activa:** 1 — Arquitectura y diseño (en preparación; sin implementación todavía).
-- **Fase 0:** cerrada. Merge en `main` vía PR #2 (`1a4107c`). Issue #1.
-- **Rama de trabajo actual:** `docs/agents-and-progress` (documentación de agentes y progreso).
-- **Base:** `main`.
+- **Fase activa:** 1 — Arquitectura y diseño (en curso).
+- **Fase 0:** cerrada. PR #2 fusionado en `main` (`1a4107c`). Issue #1 con milestone `Phase 0` y labels `phase:0`.
+- **Documentación de agentes:** PR #3 fusionado en `main` (`4cbbc15`). Rama borrada.
+- **Rama de trabajo actual:** `feat/phase-1-architecture`, desde `main` (`4cbbc15`).
+- **Issue de Fase 1:** #4 (milestone `Phase 1`, labels `enhancement`, `phase:1`, `area:ui`, `area:content`, asignado a `MCEI-TZ`).
 - **Cuestionario de arquitectura:** respondido (ver decisiones).
 - **Skills, labels y milestones:** aprobados y creados (ver `AGENTS.md`).
 
