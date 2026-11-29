@@ -1,0 +1,175 @@
+# AGENTS.md
+
+Instrucciones para agentes de IA que trabajan en este repositorio.
+Léelo antes de tocar cualquier archivo.
+
+## 1. Contexto del proyecto
+
+- Portafolio profesional de backend, MCEI-TZ.
+- Stack: Nuxt 4, Vue 3, TypeScript, Tailwind 4, Nuxt UI 4, pnpm 11, ESLint.
+- Fases previstas: 0 (cerrada), 1 arquitectura y diseño, 2 interfaz, 3 contenido, 4 funcionalidades, 5 calidad, 6 despliegue.
+- Estado y decisiones: `docs/PROGRESS.md`.
+- Registro de cambios hechos por agentes: sección 9 de este archivo.
+
+## 2. Principios
+
+1. Simplicidad antes que sobreingeniería. No añadir dependencias, bases de datos, CMS, autenticación ni IA sin aprobación explícita.
+2. Cada dependencia nueva necesita una justificación breve y una fase de introducción.
+3. El contenido profesional vive en `content/` (Fase 3), no en componentes.
+4. No inventar datos profesionales: experiencia, fechas, certificaciones o tecnologías solo si el usuario las proporciona.
+5. Accesibilidad y rendimiento son requisitos, no extras.
+6. Cambios pequeños, verificables y en una sola intención por commit.
+
+## 3. Reglas de trabajo
+
+### Antes de empezar
+- Revisar `git status` y la rama actual.
+- No trabajar directamente en `main`.
+- Leer `docs/PROGRESS.md` para saber la fase activa.
+- Si la tarea implica una decisión de producto o arquitectura no cerrada, preguntar antes de implementar.
+
+### Durante el trabajo
+- Usar pnpm. No usar npm ni yarn.
+- No modificar `LICENSE` ni el historial de Git.
+- No crear archivos fuera de la estructura acordada sin justificarlo.
+- No commitear secretos, `.env`, `.output`, `.nuxt`, `node_modules` ni artefactos de herramientas locales.
+
+### Antes de cerrar una tarea
+Ejecutar, como mínimo:
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
+```
+
+Y añadir pruebas específicas de la tarea cuando existan (Fase 5: Vitest y Playwright).
+
+## 4. Git
+
+### Ramas
+- Formato: `<tipo>/<descripcion-corta>`, en minúsculas y con guiones.
+- Tipos: `build`, `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`.
+- Ejemplos: `build/initialize`, `docs/agents-and-progress`, `feat/home-hero`.
+
+### Commits: Conventional Commits
+- Formato: `<tipo>(<ámbito>): <descripción en imperativo>`.
+- Idioma: inglés, en minúsculas tras los dos puntos, sin punto final, máximo 72 caracteres en el título.
+- Ámbitos sugeridos: `nuxt`, `ui`, `theme`, `layout`, `content`, `docs`, `ci`, `deps`.
+- Un commit por intención. No mezclar refactor con funcionalidad.
+- Cuerpo opcional para explicar el *por qué*.
+- Pie `Refs #N` o `Closes #N` cuando aplique.
+
+Ejemplos:
+
+```text
+build(nuxt): scaffold Nuxt 4 foundation
+feat(layout): add skip link and header
+docs(agents): add repository instructions
+ci: run lint, typecheck and build on pull requests
+```
+
+### Pull requests
+- Base: `main`. Un PR por rama.
+- Título con el mismo formato que los commits.
+- Cuerpo con: resumen, cambios, verificación ejecutada, riesgos y referencia al issue.
+- No hacer merge sin aprobación explícita del usuario.
+- No hacer `git push --force` ni reescribir `main`.
+- Usar squash merge y borrar la rama tras el merge, salvo que el usuario indique otra cosa.
+
+## 5. GitHub: issues
+
+Repositorio: `MCEI-TZ/developer_MCEI-TZ_portfolio`.
+
+### Reglas obligatorias
+- **Asignatario:** siempre `MCEI-TZ` mientras el proyecto sea individual.
+- **Labels:** al menos un tipo y una fase. Ver sección 5.1.
+- **Milestone:** una por fase (`Phase 0` … `Phase 6`) cuando se creen.
+- **Título:** `Phase N: <tema>` para hitos de fase, o `<tipo>: <descripción>` para tareas.
+- **Cuerpo:** objetivo, alcance, criterios de aceptación, fuera de alcance y referencias.
+
+### 5.1 Labels
+
+Labels existentes en el repositorio: `accessibility`, `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question`, `wontfix`.
+
+Labels adicionales creados el 2026-11-28:
+
+| Grupo | Labels |
+|---|---|
+| Fase | `phase:0` … `phase:6` |
+| Área | `area:ui`, `area:content`, `area:seo`, `area:ci`, `area:docs`, `area:deps` |
+| Prioridad | `priority:high`, `priority:medium`, `priority:low` |
+
+Milestones creados: `Phase 0` … `Phase 6`.
+
+### 5.2 Comandos de referencia
+
+```bash
+gh issue create --title "..." --body-file <archivo> --assignee MCEI-TZ --label "enhancement,phase:1"
+gh pr create --base main --head <rama> --title "..." --body-file <archivo>
+gh pr checks <número> --watch
+```
+
+Nota: al crear un issue, el agente debe pasar `--assignee MCEI-TZ` y al menos un label. Si el label no existe, preguntar antes de crearlo.
+
+## 6. Skills y herramientas
+
+Skills instaladas a nivel de proyecto en `.agents/skills/` y registradas en `skills-lock.json` (versionadas):
+
+| Skill | Fuente | Uso |
+|---|---|---|
+| `conventional-commits` | `patricio0312rev/skills` | Formato de commits |
+| `github-issues` | `github/awesome-copilot` | Creación y gestión de issues, labels y milestones |
+| `nuxt` | `onmax/nuxt-skills` | Convenciones de Nuxt 4 |
+| `nuxt-ui` | `onmax/nuxt-skills` | Componentes y tema de Nuxt UI 4 |
+| `tailwind-4-docs` | `lombiq/tailwind-agent-skills` | Tailwind 4 CSS-first |
+| `vue-best-practices` | `vuejs-ai/skills` | Composition API y patrones Vue 3 |
+| `frontend-design` | `anthropics/skills` | Dirección visual, evitar aspecto de plantilla |
+| `accessibility` | `addyosmani/web-quality-skills` | Auditoría WCAG 2.2 |
+| `find-skills` | `vercel-labs/skills` | Búsqueda de nuevas skills |
+
+Notas de instalación:
+- `gh-cli` (`github/awesome-copilot`) **no** se instaló: el CLI pide selección interactiva. `gh` ya está instalado y autenticado.
+- `tailwind-4-docs` incluye `scripts/sync_tailwind_docs.py`: clona la documentación de Tailwind y reemplaza su propio directorio de docs. No se ejecuta automáticamente; no correrlo sin revisar.
+
+Pendientes para fases posteriores (no instalar antes de su fase):
+- `nuxt-content` y `nuxt-seo` → Fases 3 y 5.
+- `vue-testing-best-practices` y `playwright-best-practices` → Fase 5.
+
+Criterios de selección: fuente oficial o muy instalada, actualizada, scripts revisados antes de versionar, y sin solapamiento con otra skill.
+
+Herramientas MCP: pendientes de evaluación. Candidatas: Nuxt MCP (`https://nuxt.com/mcp`) y Context7.
+
+## 7. Qué NO hacer sin preguntar
+
+- Hacer `git push` o crear PRs/issues en GitHub.
+- Hacer merge de PR.
+- Crear labels o milestones.
+- Instalar dependencias nuevas.
+- Instalar skills o configurar MCPs.
+- Borrar ramas, archivos o commits.
+- Cambiar decisiones cerradas en `docs/PROGRESS.md`.
+
+## 8. Formato de documentación
+
+- Documentos en español, salvo texto que va al código o a GitHub en inglés.
+- Código, nombres de archivos y comandos sin traducir.
+- Actualizar `docs/PROGRESS.md` al cerrar cada tarea o fase.
+
+## 9. Registro de cambios de agentes
+
+Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
+
+| Fecha | Rama | Cambio | Commit / PR |
+|---|---|---|---|
+| 2026-11-28 | `build/initialize` | Scaffold Nuxt 4, tema, lint, CI, README, `docs/PROGRESS.md` | `05e36c3`, `5fc0f90`, `20cf5e1` → PR #2 (merge `1a4107c`) |
+| 2026-11-28 | `build/initialize` | Issue de Fase 0 | Issue #1 |
+| 2026-11-28 | `docs/agents-and-progress` | Creación de `AGENTS.md` y actualización de `docs/PROGRESS.md` | `b4c2cfd`, `699bc14` |
+| 2026-11-28 | `docs/agents-and-progress` | Instalación de 9 skills a nivel de proyecto (sin `gh-cli`) | `3f1a039` |
+| 2026-11-28 | `docs/agents-and-progress` | Decisiones de Fase 1 en `docs/PROGRESS.md` y estado de GitHub | `decafc1` |
+| 2026-11-28 | GitHub | Creación de labels `phase:0`–`phase:6`, `area:*`, `priority:*` y milestones `Phase 0`–`Phase 6` | Sin commit |
+| 2026-11-28 | GitHub | Issue #1 sin milestone ni label `phase:0`: el token no tiene permiso para editar issues existentes (403) | Pendiente de ajuste manual |
+
+### Observaciones de estado
+- El issue #1 tiene labels `enhancement`, `good first issue` y asignado a `MCEI-TZ`. No lo aplicó el agente; es el estado de referencia.
+- El token de GitHub crea labels y milestones, pero no edita issues existentes. Si se quiere que el agente los edite, hay que regenerar el token con permiso *Issues: write*.
