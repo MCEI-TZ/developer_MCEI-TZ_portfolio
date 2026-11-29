@@ -14,12 +14,12 @@ useSeoMeta({
     <section class="border-b border-default">
       <UContainer class="grid gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-8">
-          <p class="font-mono text-sm text-primary">
+          <p class="font-pixel text-sm text-primary">
             {{ t('home.hero.eyebrow') }}
           </p>
 
           <h1
-            class="mt-6 text-balance font-display text-5xl leading-[0.95] tracking-tight text-highlighted sm:text-6xl lg:text-7xl"
+            class="mt-6 text-balance font-display text-4xl leading-[1.1] tracking-tight text-highlighted sm:text-5xl lg:text-6xl"
           >
             {{ t('home.hero.title') }}
           </h1>
@@ -45,28 +45,28 @@ useSeoMeta({
         <div class="lg:col-span-4 lg:border-l lg:border-default lg:pl-10">
           <dl class="space-y-6 text-sm">
             <div>
-              <dt class="font-mono text-sm text-dimmed">
+              <dt class="font-pixel text-xs text-dimmed">
                 {{ t('home.hero.statusNow') }}
               </dt>
-              <dd class="mt-1 text-default">
+              <dd class="mt-2 text-default">
                 {{ t('home.hero.statusNowValue') }}
               </dd>
             </div>
 
             <div>
-              <dt class="font-mono text-sm text-dimmed">
+              <dt class="font-pixel text-xs text-dimmed">
                 {{ t('home.hero.statusFocus') }}
               </dt>
-              <dd class="mt-1 text-default">
+              <dd class="mt-2 text-default">
                 {{ t('home.hero.statusFocusValue') }}
               </dd>
             </div>
 
             <div>
-              <dt class="font-mono text-sm text-dimmed">
+              <dt class="font-pixel text-xs text-dimmed">
                 {{ t('home.hero.statusAvailability') }}
               </dt>
-              <dd class="mt-1 text-default">
+              <dd class="mt-2 text-default">
                 {{ t('home.hero.statusAvailabilityValue') }}
               </dd>
             </div>
@@ -78,184 +78,187 @@ useSeoMeta({
     <!-- Projects -->
     <section id="projects" class="border-b border-default">
       <UContainer class="py-20">
-        <SectionHeading
+        <SiteSectionHeading
           :title="t('home.sections.projects.title')"
           :description="t('home.sections.projects.description')"
         />
 
-        <ul class="mt-10 divide-y divide-default">
-          <li class="grid gap-6 py-8 md:grid-cols-12">
-            <div class="md:col-span-5">
-              <h3 class="text-lg font-semibold text-highlighted">
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <article
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-accented"
+          >
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-lg text-highlighted">
                 API gateway
               </h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Designed a gateway that routes, authenticates, and meters internal traffic.
-              </p>
+              <span class="font-mono text-xs text-dimmed">
+                Backend
+              </span>
             </div>
 
-            <div class="md:col-span-4">
-              <div class="flex flex-wrap gap-2">
-                <UBadge label="Node.js" color="neutral" variant="subtle" />
-                <UBadge label="PostgreSQL" color="neutral" variant="subtle" />
-                <UBadge label="Redis" color="neutral" variant="subtle" />
-              </div>
-            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Designed a gateway that routes, authenticates, and meters internal traffic.
+            </p>
 
-            <div class="md:col-span-3 md:text-right">
-              <UButton
-                :to="localePath('projects')"
-                label="Read case study"
-                variant="link"
+            <div class="mt-5 flex flex-wrap gap-2">
+              <UBadge
+                icon="i-simple-icons-nodedotjs"
+                label="Node.js"
+                color="neutral"
+                variant="subtle"
+              />
+              <UBadge
+                icon="i-simple-icons-postgresql"
+                label="PostgreSQL"
+                color="neutral"
+                variant="subtle"
+              />
+              <UBadge
+                icon="i-simple-icons-redis"
+                label="Redis"
+                color="neutral"
+                variant="subtle"
               />
             </div>
-          </li>
 
-          <li class="grid gap-6 py-8 md:grid-cols-12">
-            <div class="md:col-span-5">
-              <h3 class="text-lg font-semibold text-highlighted">
+            <UButton
+              :to="localePath('projects')"
+              label="Read case study"
+              variant="link"
+              class="mt-6"
+            />
+          </article>
+
+          <article
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-accented"
+          >
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-lg text-highlighted">
                 Data pipeline
               </h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Built a pipeline that ingests, validates, and publishes operational metrics.
-              </p>
+              <span class="font-mono text-xs text-dimmed">
+                Data
+              </span>
             </div>
 
-            <div class="md:col-span-4">
-              <div class="flex flex-wrap gap-2">
-                <UBadge label="Python" color="neutral" variant="subtle" />
-                <UBadge label="Kafka" color="neutral" variant="subtle" />
-                <UBadge label="TimescaleDB" color="neutral" variant="subtle" />
-              </div>
-            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Built a pipeline that ingests, validates, and publishes operational metrics.
+            </p>
 
-            <div class="md:col-span-3 md:text-right">
-              <UButton
-                :to="localePath('projects')"
-                label="Read case study"
-                variant="link"
+            <div class="mt-5 flex flex-wrap gap-2">
+              <UBadge
+                icon="i-simple-icons-python"
+                label="Python"
+                color="neutral"
+                variant="subtle"
+              />
+              <UBadge
+                icon="i-simple-icons-apachekafka"
+                label="Kafka"
+                color="neutral"
+                variant="subtle"
+              />
+              <UBadge
+                icon="i-simple-icons-timescale"
+                label="TimescaleDB"
+                color="neutral"
+                variant="subtle"
               />
             </div>
-          </li>
 
-          <li class="grid gap-6 py-8 md:grid-cols-12">
-            <div class="md:col-span-5">
-              <h3 class="text-lg font-semibold text-highlighted">
-                Job scheduler
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">
-                Implemented a scheduler with retries, backoff, and dead-letter handling.
-              </p>
-            </div>
-
-            <div class="md:col-span-4">
-              <div class="flex flex-wrap gap-2">
-                <UBadge label="Go" color="neutral" variant="subtle" />
-                <UBadge label="PostgreSQL" color="neutral" variant="subtle" />
-                <UBadge label="Docker" color="neutral" variant="subtle" />
-              </div>
-            </div>
-
-            <div class="md:col-span-3 md:text-right">
-              <UButton
-                :to="localePath('projects')"
-                label="Read case study"
-                variant="link"
-              />
-            </div>
-          </li>
-        </ul>
+            <UButton
+              :to="localePath('projects')"
+              label="Read case study"
+              variant="link"
+              class="mt-6"
+            />
+          </article>
+        </div>
       </UContainer>
     </section>
 
     <!-- Experience -->
     <section id="experience" class="border-b border-default">
       <UContainer class="py-20">
-        <SectionHeading
+        <SiteSectionHeading
           :title="t('home.sections.experience.title')"
           :description="t('home.sections.experience.description')"
         />
 
-        <ol class="mt-10 space-y-10 border-l border-default pl-6">
-          <li class="relative">
-            <span
-              class="absolute -left-[31px] top-1.5 size-2.5 rounded-full bg-primary"
-            />
-
-            <p class="font-mono text-sm text-dimmed">2025 — Present</p>
-            <h3 class="mt-2 text-lg font-semibold text-highlighted">
-              Backend Engineer · Example Company
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <article class="rounded-lg border border-default bg-elevated/50 p-6">
+            <p class="font-mono text-xs text-dimmed">2025 — Present</p>
+            <h3 class="mt-3 font-display text-lg text-highlighted">
+              Backend Engineer
             </h3>
+            <p class="mt-1 text-sm text-muted">Example Company</p>
 
-            <ul class="mt-3 space-y-2 text-sm text-muted">
-              <li>Designed service contracts and data models for a logistics platform.</li>
-              <li>Reduced p95 latency by 30% through query and cache redesign.</li>
-              <li>Introduced structured logging and tracing across three services.</li>
+            <ul class="mt-4 space-y-2 text-sm text-muted">
+              <li>Designed service contracts and data models.</li>
+              <li>Reduced p95 latency by 30%.</li>
+              <li>Introduced structured logging and tracing.</li>
             </ul>
-          </li>
+          </article>
 
-          <li class="relative">
-            <span
-              class="absolute -left-[31px] top-1.5 size-2.5 rounded-full bg-primary"
-            />
-
-            <p class="font-mono text-sm text-dimmed">2024 — 2025</p>
-            <h3 class="mt-2 text-lg font-semibold text-highlighted">
-              Backend Intern · Example Startup
+          <article class="rounded-lg border border-default bg-elevated/50 p-6">
+            <p class="font-mono text-xs text-dimmed">2024 — 2025</p>
+            <h3 class="mt-3 font-display text-lg text-highlighted">
+              Backend Intern
             </h3>
+            <p class="mt-1 text-sm text-muted">Example Startup</p>
 
-            <ul class="mt-3 space-y-2 text-sm text-muted">
-              <li>Built internal endpoints for reporting and reconciliation.</li>
-              <li>Wrote integration tests for billing and inventory flows.</li>
+            <ul class="mt-4 space-y-2 text-sm text-muted">
+              <li>Built internal endpoints for reporting.</li>
+              <li>Wrote integration tests for billing flows.</li>
             </ul>
-          </li>
-        </ol>
+          </article>
+        </div>
       </UContainer>
     </section>
 
     <!-- Skills -->
     <section id="skills" class="border-b border-default">
       <UContainer class="py-20">
-        <SectionHeading
+        <SiteSectionHeading
           :title="t('home.sections.skills.title')"
           :description="t('home.sections.skills.description')"
         />
 
-        <div class="mt-10 grid gap-10 md:grid-cols-2">
+        <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h3 class="font-mono text-sm text-dimmed">Languages</h3>
-            <ul class="mt-3 space-y-2 text-sm text-default">
-              <li>TypeScript</li>
-              <li>Python</li>
-              <li>Go</li>
-            </ul>
+            <h3 class="font-pixel text-xs text-dimmed">Languages</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <UBadge icon="i-simple-icons-typescript" label="TypeScript" color="neutral" variant="subtle" />
+              <UBadge icon="i-simple-icons-python" label="Python" color="neutral" variant="subtle" />
+              <UBadge icon="i-simple-icons-go" label="Go" color="neutral" variant="subtle" />
+            </div>
           </div>
 
           <div>
-            <h3 class="font-mono text-sm text-dimmed">Data</h3>
-            <ul class="mt-3 space-y-2 text-sm text-default">
-              <li>PostgreSQL</li>
-              <li>Redis</li>
-              <li>Kafka</li>
-            </ul>
+            <h3 class="font-pixel text-xs text-dimmed">Data</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <UBadge icon="i-simple-icons-postgresql" label="PostgreSQL" color="neutral" variant="subtle" />
+              <UBadge icon="i-simple-icons-redis" label="Redis" color="neutral" variant="subtle" />
+              <UBadge icon="i-simple-icons-apachekafka" label="Kafka" color="neutral" variant="subtle" />
+            </div>
           </div>
 
           <div>
-            <h3 class="font-mono text-sm text-dimmed">Infrastructure</h3>
-            <ul class="mt-3 space-y-2 text-sm text-default">
-              <li>Docker</li>
-              <li>GitHub Actions</li>
-              <li>Vercel</li>
-            </ul>
+            <h3 class="font-pixel text-xs text-dimmed">Infrastructure</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <UBadge icon="i-simple-icons-docker" label="Docker" color="neutral" variant="subtle" />
+              <UBadge icon="i-simple-icons-githubactions" label="GitHub Actions" color="neutral" variant="subtle" />
+              <UBadge icon="i-simple-icons-vercel" label="Vercel" color="neutral" variant="subtle" />
+            </div>
           </div>
 
           <div>
-            <h3 class="font-mono text-sm text-dimmed">Practices</h3>
-            <ul class="mt-3 space-y-2 text-sm text-default">
-              <li>Observability</li>
-              <li>Testing</li>
-              <li>CI/CD</li>
-            </ul>
+            <h3 class="font-pixel text-xs text-dimmed">Practices</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <UBadge icon="i-lucide-activity" label="Observability" color="neutral" variant="subtle" />
+              <UBadge icon="i-lucide-flask-conical" label="Testing" color="neutral" variant="subtle" />
+              <UBadge icon="i-lucide-git-branch" label="CI/CD" color="neutral" variant="subtle" />
+            </div>
           </div>
         </div>
       </UContainer>
@@ -264,17 +267,18 @@ useSeoMeta({
     <!-- Education -->
     <section id="education" class="border-b border-default">
       <UContainer class="py-20">
-        <SectionHeading
+        <SiteSectionHeading
           :title="t('home.sections.education.title')"
           :description="t('home.sections.education.description')"
         />
 
         <ul class="mt-10 space-y-6">
           <li>
-            <p class="font-mono text-sm text-dimmed">2020 — 2024</p>
-            <h3 class="mt-2 text-lg font-semibold text-highlighted">
-              Bachelor of Science in Computer Science · Example University
+            <p class="font-mono text-xs text-dimmed">2020 — 2024</p>
+            <h3 class="mt-2 font-display text-lg text-highlighted">
+              Bachelor of Science in Computer Science
             </h3>
+            <p class="mt-1 text-sm text-muted">Example University</p>
           </li>
         </ul>
       </UContainer>
@@ -283,24 +287,26 @@ useSeoMeta({
     <!-- Achievements -->
     <section id="achievements" class="border-b border-default">
       <UContainer class="py-20">
-        <SectionHeading
+        <SiteSectionHeading
           :title="t('home.sections.achievements.title')"
           :description="t('home.sections.achievements.description')"
         />
 
         <ul class="mt-10 space-y-6">
           <li>
-            <p class="font-mono text-sm text-dimmed">2025</p>
-            <h3 class="mt-2 text-lg font-semibold text-highlighted">
-              Internal reliability award · Example Company
+            <p class="font-mono text-xs text-dimmed">2025</p>
+            <h3 class="mt-2 font-display text-lg text-highlighted">
+              Internal reliability award
             </h3>
+            <p class="mt-1 text-sm text-muted">Example Company</p>
           </li>
 
           <li>
-            <p class="font-mono text-sm text-dimmed">2024</p>
-            <h3 class="mt-2 text-lg font-semibold text-highlighted">
-              Talk: Practical backend observability · Example Meetup
+            <p class="font-mono text-xs text-dimmed">2024</p>
+            <h3 class="mt-2 font-display text-lg text-highlighted">
+              Talk: Practical backend observability
             </h3>
+            <p class="mt-1 text-sm text-muted">Example Meetup</p>
           </li>
         </ul>
       </UContainer>
@@ -309,7 +315,7 @@ useSeoMeta({
     <!-- Contact -->
     <section id="contact">
       <UContainer class="py-20">
-        <SectionHeading
+        <SiteSectionHeading
           :title="t('home.sections.contact.title')"
           :description="t('home.sections.contact.description')"
         />

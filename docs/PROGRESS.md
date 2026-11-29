@@ -2,17 +2,18 @@
 
 > Memoria de trabajo del proyecto. Actualizar al cerrar cada tarea.
 > Reglas para agentes: ver `AGENTS.md`.
-> Última actualización: 2026-11-28
+> Última actualización: 2026-11-29
 
 ## Estado actual
 
-- **Fase activa:** 1 — Arquitectura y diseño (en curso).
+- **Fase activa:** 1 — Arquitectura y diseño (refinada y lista para PR).
 - **Fase 0:** cerrada. PR #2 fusionado en `main` (`1a4107c`). Issue #1 con milestone `Phase 0` y labels `phase:0`.
 - **Documentación de agentes:** PR #3 fusionado en `main` (`4cbbc15`). Rama borrada.
 - **Rama de trabajo actual:** `feat/phase-1-architecture`, desde `main` (`4cbbc15`).
 - **Issue de Fase 1:** #4 (milestone `Phase 1`, labels `enhancement`, `phase:1`, `area:ui`, `area:content`, asignado a `MCEI-TZ`).
-- **Cuestionario de arquitectura:** respondido (ver decisiones).
+- **Cuestionario de arquitectura:** respondido y refinado con preguntas de diseño.
 - **Skills, labels y milestones:** aprobados y creados (ver `AGENTS.md`).
+- **PR de Fase 1:** #5 abierto, con refinamientos pendientes de push.
 
 ## Decisiones cerradas
 
@@ -37,7 +38,18 @@
 | Node | 24 (`.nvmrc`), `engines >=22.12.0`. |
 | Gestor | pnpm 11.23.0 fijado con `packageManager`. |
 | Estilos | Tailwind 4 CSS-first + tokens Nuxt UI en `app/assets/css/main.css`. |
-| Iconos | `@iconify-json/lucide` local; sin descargas en runtime. |
+| Paleta | **Verde tecnológico** (`brand` 50–950) como primaria; `sky` secundaria; `slate` neutra. |
+| Tipografía | Geist (cuerpo), Audiowide (titulares y logo), Silkscreen (etiquetas técnicas), JetBrains Mono (metadatos). |
+| Fuentes | **Self-hosted** en `public/fonts/`; sin peticiones externas en runtime. |
+| Iconos | Lucide para interfaz y Simple Icons para logos de tecnología. |
+| Header | Sticky tipo toolbar: menú izquierda, logo centro, acciones derecha; nav reducida en escritorio. |
+| Drawer | Lateral izquierdo, con los ocho enlaces del mapa y iconos Lucide. |
+| Proyectos | Tarjetas editoriales a dos columnas. |
+| Experiencia | Tarjetas apiladas a dos columnas. |
+| Skills | Badges con icono + texto, agrupados por categoría. |
+| Footer | Minimalista. |
+| Motion | Interactiva, con hover sutil y `prefers-reduced-motion`. |
+| VT323 | Conservada en el repo para un futuro estilo terminal; no se usa todavía. |
 | Flujo Git | Ramas `<tipo>/<descripcion>`, Conventional Commits, PR a `main`, merge solo con aprobación. |
 | Issues | Asignado a `MCEI-TZ`, con labels y milestone por fase. |
 
@@ -61,8 +73,10 @@
 
 - `pnpm-workspace.yaml` incluye `allowBuilds` para `esbuild` y `vue-demi`.
 - `@iconify-json/lucide` se añadió para empaquetar iconos localmente; evita el timeout de Iconify en preview.
-- `@nuxt/fonts` descarga Geist, Instrument Serif y JetBrains Mono en build y las sirve desde el bundle.
-- La home es un placeholder deliberado; no hay contenido profesional ni diseño final.
+- `@nuxt/fonts` genera los `@font-face` en build y sirve las fuentes desde `/fonts/…`.
+- `VT323` se conserva en `public/fonts/` para un futuro tema terminal, pero no está conectada.
+- Contraste verificado: `brand-900` sobre fondo claro ≈ 5.21:1; `brand-400` sobre fondo oscuro ≈ 11.49:1.
+- Los componentes en subcarpetas se usan con prefijo (`LayoutSiteHeader`, `SiteSectionHeading`); se corrigió el layout y las páginas tras detectarlo en runtime.
 - Advertencias no bloqueantes: `NDT_DEP_0005` (Nuxt DevTools) y `css.devSourcemap` deprecado.
 - Advertencia de CI: `actions/checkout@v4`, `actions/setup-node@v4` y `pnpm/action-setup@v4` usan Node 20; revisar actualización en Fase 6.
 
@@ -111,7 +125,7 @@ Notas para el futuro (no activar antes de su fase):
 
 - Labels `phase:0`–`phase:6`, `area:*` y `priority:*` creados.
 - Milestones `Phase 0`–`Phase 6` creados.
-- Issue #1: pendiente de asociar al milestone `Phase 0` y al label `phase:0`. El token actual no puede editar issues existentes (403); hacerlo manualmente o regenerar el token con *Issues: write*.
+- Issue #1: asociado al milestone `Phase 0` con label `phase:0`. El token ya permite editar issues, labels y milestones.
 
 ## Entorno verificado
 

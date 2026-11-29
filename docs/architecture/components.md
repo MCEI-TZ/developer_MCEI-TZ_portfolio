@@ -6,29 +6,37 @@
 
 | Componente | Ubicación | Estado | Responsabilidad |
 |---|---|---|---|
-| `SiteHeader` | `app/components/layout/` | Implementado | Logo, navegación, idioma y tema |
+| `SiteHeader` | `app/components/layout/` | Implementado | Toolbar sticky, nav reducida, drawer y acciones |
 | `SiteFooter` | `app/components/layout/` | Implementado | Copyright y enlace a GitHub |
 | `LocaleSwitcher` | `app/components/layout/` | Implementado | Cambiar de idioma conservando la ruta |
 | `SectionHeading` | `app/components/site/` | Implementado | Título y descripción de sección |
 | `PagePlaceholder` | `app/components/site/` | Implementado | Página vacía mientras llega el contenido real |
-| `ProjectCard` | `app/components/site/` | Previsto | Tarjeta de proyecto en `/projects` |
-| `ExperienceTimeline` | `app/components/site/` | Previsto | Línea de tiempo en `/experience` |
-| `SkillGroup` | `app/components/site/` | Previsto | Grupo de tecnologías en `/skills` |
-| `EducationItem` | `app/components/site/` | Previsto | Entrada de formación en `/education` |
-| `AchievementItem` | `app/components/site/` | Previsto | Entrada de logro en `/achievements` |
-| `ContactCard` | `app/components/site/` | Previsto | Bloque de contacto en `/contact` |
+| `ProjectCard` | `app/components/site/` | Previsto | Tarjeta editorial de proyecto |
+| `ExperienceCard` | `app/components/site/` | Previsto | Tarjeta de experiencia |
+| `SkillGroup` | `app/components/site/` | Previsto | Grupo de skills con badges |
+| `EducationItem` | `app/components/site/` | Previsto | Entrada de formación |
+| `AchievementItem` | `app/components/site/` | Previsto | Entrada de logro |
+| `ContactCard` | `app/components/site/` | Previsto | Bloque de contacto |
 
 ## Componentes de Nuxt UI usados
 
 | Componente | Uso |
 |---|---|
 | `UApp` | Raíz de la aplicación |
-| `UHeader` / `UFooter` | Shell |
-| `UNavigationMenu` | Navegación de escritorio y móvil |
+| `USlideover` | Drawer lateral de navegación |
+| `UFooter` | Pie de página |
+| `UNavigationMenu` | Navegación del drawer |
 | `UColorModeButton` | Cambio de tema |
 | `UButton` | Acciones |
-| `UBadge` | Etiquetas de stack |
+| `UBadge` | Badges con icono y texto |
 | `UContainer` | Ancho máximo del contenido |
+
+## Iconos
+
+| Colección | Uso |
+|---|---|
+| Lucide | Interfaz general y drawer |
+| Simple Icons | Logos de tecnologías en proyectos y skills |
 
 ## Estados
 
@@ -43,6 +51,7 @@ Cada componente debe cubrir:
 
 ## Reglas
 
+- Nuxt auto-importa los componentes con prefijo de carpeta: `layout/SiteHeader.vue` se usa como `<LayoutSiteHeader />` y `site/SectionHeading.vue` como `<SiteSectionHeading />`.
 - Un componente no accede a la API de contenido directamente; recibe datos por props.
 - Un componente no define colores propios; usa tokens semánticos.
 - Un componente nuevo se añade aquí antes de escribir código.

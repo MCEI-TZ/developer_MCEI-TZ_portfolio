@@ -8,7 +8,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <PagePlaceholder
+  <SitePagePlaceholder
     :title="t('pages.skills.title')"
     :description="t('pages.skills.description')"
   />

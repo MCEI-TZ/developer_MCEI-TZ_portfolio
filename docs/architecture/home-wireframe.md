@@ -6,7 +6,8 @@
 
 ```text
 ┌─────────────────────────────────────────────────────┐
-│ Header: MCEI·TZ · Projects · Experience · … · CV    │
+│ Toolbar: [Menú]      MCEI·TZ      [EN/ES] [Tema]    │
+│ Nav: Projects · Experience · Stack · Contact         │
 ├─────────────────────────────────────────────────────┤
 │                                                     │
 │  Backend engineer                                   │
@@ -18,20 +19,23 @@
 │                                                     │
 ├─────────────────────────────────────────────────────┤
 │ Projects                                            │
-│  • API gateway        Node.js · PostgreSQL · Redis  │
-│  • Data pipeline      Python · Kafka · TimescaleDB │
-│  • Job scheduler      Go · PostgreSQL · Docker     │
+│  ┌──────────────────┐  ┌──────────────────┐         │
+│  │ API gateway      │  │ Data pipeline    │         │
+│  │ Description      │  │ Description      │         │
+│  │ [Node] [PG] [R]  │  │ [Py] [Kafka] [TS]│         │
+│  └──────────────────┘  └──────────────────┘         │
 ├─────────────────────────────────────────────────────┤
-│ Experience                                           │
-│  2025 — Present                                      │
-│  Backend Engineer · Example Company                 │
-│                                                     │
-│  2024 — 2025                                        │
-│  Backend Intern · Example Startup                   │
+│ Experience                                          │
+│  ┌──────────────────┐  ┌──────────────────┐         │
+│  │ Backend Engineer │  │ Backend Intern   │        │
+│  │ Example Company  │  │ Example Startup  │         │
+│  └──────────────────┘  └──────────────────┘         │
 ├─────────────────────────────────────────────────────┤
-│ Skills                                              │
+│ Stack                                               │
 │  Languages        Data                              │
-│  Infrastructure   Practices                         │
+│  [TS] [Python] [Go]                                │
+│  Infrastructure   Practices                        │
+│  [Docker] [Actions] [Vercel]                        │
 ├─────────────────────────────────────────────────────┤
 │ Education                                           │
 │  Bachelor of Science in Computer Science            │
@@ -50,18 +54,28 @@
 - Un único `h1` por página.
 - `h2` para cada sección.
 - `h3` para cada proyecto, rol, formación o logro.
-- Metadatos en `font-mono`, sin mayúsculas sostenidas.
+- Etiquetas técnicas con Silkscreen.
+- Titulares con Audiowide.
 
 ## Composición
 
-- El hero usa una rejilla de 12 columnas: 8 para el mensaje y 4 para el estado.
-- Las secciones se separan con `border-b`, no con tarjetas.
-- Los proyectos usan filas divididas, no una cuadrícula de tarjetas iguales.
-- La experiencia usa una línea de tiempo vertical.
-- Las habilidades se agrupan en dos columnas.
+- Hero en rejilla de 12 columnas: 8 para el mensaje y 4 para el estado.
+- Proyectos en tarjetas editoriales a dos columnas.
+- Experiencia en tarjetas apiladas a dos columnas.
+- Skills agrupados por categoría, con badges de icono + texto.
+- Educación en lista simple.
+- Logros en lista editorial.
+- Contacto con dos CTAs.
+
+## Interacción
+
+- Tarjetas con transición de borde en hover.
+- Badges con fondo suave y icono de la tecnología.
+- Enlaces con color primario y foco visible.
+- `prefers-reduced-motion` desactiva animaciones.
 
 ## Notas del prototipo
 
 - El contenido es placeholder y se reemplaza en Fase 3.
-- Los textos de la interfaz ya son bilingües.
-- El diseño evita el patrón genérico de hero con degradado y tarjetas redondeadas.
+- Los textos de la interfaz son bilingües.
+- El diseño evita el patrón genérico de hero con degradado y tarjetas iguales.

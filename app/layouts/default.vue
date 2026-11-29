@@ -11,12 +11,12 @@ const { t } = useI18n()
       {{ t('site.skipToContent') }}
     </a>
 
-    <SiteHeader />
+    <LayoutSiteHeader />
 
     <main id="main-content">
       <slot />
     </main>
 
-    <SiteFooter />
+    <LayoutSiteFooter />
   </div>
 </template>

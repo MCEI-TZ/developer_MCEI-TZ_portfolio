@@ -5,43 +5,51 @@
 ## Estructura
 
 ```text
-┌──────────────────────────────────────────┐
-│ Skip link (solo teclado)                 │
-├──────────────────────────────────────────┤
-│ SiteHeader                               │
-│  Logo · Nav · Locale · Color mode        │
-├──────────────────────────────────────────┤
-│ main#main-content                         │
-│  Página activa                            │
-├──────────────────────────────────────────┤
-│ SiteFooter                               │
-│  Copyright · GitHub                       │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│ Skip link (solo teclado)                             │
+├─────────────────────────────────────────────────────┤
+│ Toolbar                                              │
+│ [Menú]          MCEI·TZ          [EN/ES] [Tema]      │
+├─────────────────────────────────────────────────────┤
+│ Nav escritorio (solo lg+)                           │
+│ Projects · Experience · Stack · Contact              │
+├─────────────────────────────────────────────────────┤
+│ main#main-content                                    │
+├─────────────────────────────────────────────────────┤
+│ Footer                                               │
+│ © 2026 MCEI-TZ · GitHub                             │
+└─────────────────────────────────────────────────────┘
 ```
 
 ## Header
 
-- `UHeader` con `UNavigationMenu`.
-- Ocho enlaces visibles en escritorio: Proyectos, Experiencia, Stack, Formación, Logros, Sobre mí, Contacto y CV.
-- Móvil: mismo menú en vertical dentro del slot `#body`.
-- `LocaleSwitcher` muestra el idioma alternativo.
-- `UColorModeButton` cambia entre claro y oscuro.
+- **Sticky**, con fondo difuminado (`backdrop-blur`) y borde inferior.
+- **Menú a la izquierda**: abre un `USlideover` lateral con los ocho enlaces del mapa de rutas.
+- **Logo centrado**: usa Audiowide y enlaza a la home del idioma actual.
+- **Acciones a la derecha**: selector de idioma y selector de tema.
+- **Nav reducida en escritorio**: Projects, Experience, Stack y Contact, centrada debajo de la barra superior.
+
+## Drawer
+
+- `USlideover` con `side="left"`.
+- Los ocho enlaces llevan icono de Lucide y etiqueta traducida.
+- Al elegir un enlace, el drawer se cierra.
 
 ## Footer
 
-- `UFooter`.
+- `UFooter` minimalista.
 - Copyright con año actual.
 - Enlace a GitHub con `aria-label`.
 
 ## Accesibilidad
 
 - El skip link es el primer elemento enfocable.
-- `main` tiene `id="main-content"` para el skip link.
-- El header y el footer usan componentes accesibles de Nuxt UI.
-- Los enlaces de navegación usan `NuxtLink` y `localePath`.
-- El idioma del documento lo gestiona `@nuxtjs/i18n` con `useLocaleHead()`.
+- `main` tiene `id="main-content"`.
+- El header usa `header` y la nav usa `nav`.
+- `USlideover` gestiona el foco y el cierre con teclado.
+- El idioma del documento lo gestiona `@nuxtjs/i18n`.
 
-## Pendiente
+## Verificación pendiente
 
-- Validar que los ocho enlaces caben en 1024 px cuando el contenido real reemplace los placeholders.
-- Añadir `scroll-margin-top` si el header se vuelve fijo.
+- Comprobar el comportamiento del header sticky en 1024 px.
+- Validar el foco dentro del drawer con teclado en Fase 5.

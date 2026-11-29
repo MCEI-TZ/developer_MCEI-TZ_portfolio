@@ -7,7 +7,7 @@
 | Área | Requisito |
 |---|---|
 | Idioma | `<html lang>` según la ruta (`en` / `es`) |
-| Landmarks | `header`, `main`, `footer` |
+| Landmarks | `header`, `main`, `footer`, `nav` |
 | Skip link | Primer elemento enfocable |
 | Encabezados | Un `h1` por página y jerarquía sin saltos |
 | Teclado | Toda la interfaz operable con teclado |
@@ -16,15 +16,21 @@
 | Objetivos | Área interactiva ≥ 24×24 px |
 | Movimiento | `prefers-reduced-motion` desactiva animaciones |
 | Idioma de enlaces | `hreflang` en ambas direcciones |
-| Formularios | Se validan en Fase 4 si se añaden |
+| Overlays | El drawer gestiona foco y cierre con teclado |
 
 ## Implementación actual
 
 - `@nuxtjs/i18n` gestiona `lang`, `dir` y `hreflang`.
 - El layout expone `main#main-content` y un skip link.
-- `UHeader`, `UFooter` y `UNavigationMenu` aportan roles accesibles.
+- El header es sticky y usa `header` y `nav`.
+- `USlideover` gestiona el foco dentro del drawer.
 - `main.css` define `prefers-reduced-motion`.
 - Los botones con solo icono llevan `aria-label`.
+
+## Verificación de contraste
+
+- Modo claro: `brand-900` sobre fondo claro ≈ **5.21:1** (cumple AA para texto normal).
+- Modo oscuro: `brand-400` sobre fondo oscuro ≈ **11.49:1**.
 
 ## Verificación
 
