@@ -68,10 +68,10 @@
 
 ## Fase 1 — Arquitectura y diseño (en preparación)
 
-- [ ] 1.0 Cuestionario de arquitectura respondido
-- [ ] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
-- [ ] 1.2 Mapa de rutas y navegación
-- [ ] 1.3 Modelo de contenido v1, relaciones y reglas de validación
+- [x] 1.0 Cuestionario de arquitectura respondido
+- [x] 1.1 Decisiones de producto: idioma/URLs, tema, contacto, CV
+- [~] 1.2 Mapa de rutas y navegación — borrador en `docs/architecture/routes.md`, pendiente de revisión
+- [~] 1.3 Modelo de contenido v1, relaciones y reglas de validación — borrador en `docs/architecture/content-model.md`, pendiente de revisión
 - [ ] 1.4 Tokens: color, tipografía, espaciado, radios, sombras, motion
 - [ ] 1.5 Selección de fuentes e iconos; estrategia de carga
 - [ ] 1.6 Shell: header, footer, contenedor, grid, skip link
@@ -134,11 +134,21 @@ pnpm typecheck
 - [ ] **Hito 5:** tests, accesibilidad, SEO, rendimiento y seguridad verificados.
 - [ ] **Hito 6:** producción en Vercel, dominio, analítica y mantenimiento.
 
+## Decisiones de arquitectura (Fase 1)
+
+| Tema | Decisión |
+|---|---|
+| Slugs ES | Traducidos: `/es/proyectos`, `/es/experiencia`, `/es/habilidades`, `/es/formacion`, `/es/logros`, `/es/sobre-mi`, `/es/contacto`, `/es/cv`. |
+| Slugs EN | `/projects`, `/experience`, `/skills`, `/education`, `/achievements`, `/about`, `/contact`, `/cv`. |
+| Agrupación | Cursos y certificaciones dentro de `/education`. Publicaciones dentro de `/achievements`. |
+| Menú | Proyectos, Experiencia, Stack, Formación, Logros, Sobre mí, Contacto, CV. |
+| Contenido bilingüe | Carpetas `content/en/` y `content/es/` con los mismos nombres de archivo. Script de paridad en Fase 3. |
+| Redacción ES | Escrita por el propietario. |
+
 ## Próximo paso
 
-1. Publicar `docs/agents-and-progress`, abrir PR y esperar tu merge.
-2. Ajustar a mano el issue #1 (milestone `Phase 0` + label `phase:0`).
-3. Tras el merge: crear la rama de Fase 1 (`feat/phase-1-architecture`) y el issue de Fase 1 con milestone `Phase 1`, label `phase:1` y asignado a `MCEI-TZ`.
-4. Empezar con 1.2 (mapa de rutas) y 1.3 (modelo de contenido) según las decisiones de arriba.
+1. Revisar `docs/architecture/routes.md` y `docs/architecture/content-model.md`.
+2. Confirmar las preguntas abiertas de ambos documentos.
+3. Tras la aprobación: 1.4 (tokens), 1.5 (fuentes e iconos), 1.6 (shell), y después 1.7 a 1.10.
 
 Si se interrumpe la sesión, retomar desde la primera casilla sin marcar de Fase 1.
