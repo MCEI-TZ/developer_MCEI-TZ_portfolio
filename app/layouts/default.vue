@@ -4,7 +4,7 @@
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-4 focus:py-2 focus:text-highlighted focus:ring-2 focus:ring-primary"
     >
-      Skip to content
+      {{ $t('site.skipToContent') }}
     </a>
 
     <header class="border-b border-default">
@@ -12,7 +12,7 @@
         <NuxtLink
           to="/"
           class="font-mono text-sm font-medium tracking-tight text-highlighted"
-          aria-label="MCEI-TZ — Home"
+          :aria-label="$t('site.home')"
         >
           MCEI<span class="text-primary">·</span>TZ
         </NuxtLink>

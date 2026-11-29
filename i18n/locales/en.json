@@ -1,0 +1,16 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Stack",
+    "education": "Education",
+    "achievements": "Achievements",
+    "about": "About",
+    "contact": "Contact",
+    "cv": "CV"
+  },
+  "site": {
+    "skipToContent": "Skip to content",
+    "home": "MCEI-TZ — Home"
+  }
+}

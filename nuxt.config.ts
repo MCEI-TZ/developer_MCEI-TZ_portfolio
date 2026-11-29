@@ -2,7 +2,27 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-28',
   devtools: { enabled: true },
 
-  modules: ['@nuxt/ui', '@nuxt/eslint'],
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxtjs/i18n'],
+
+  i18n: {
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    locales: [
+      { code: 'en', language: 'en', name: 'English', file: 'en.json' },
+      { code: 'es', language: 'es', name: 'Español', file: 'es.json' },
+    ],
+    customRoutes: 'config',
+    pages: {
+      projects: { en: '/projects', es: '/proyectos' },
+      experience: { en: '/experience', es: '/experiencia' },
+      skills: { en: '/skills', es: '/habilidades' },
+      education: { en: '/education', es: '/formacion' },
+      achievements: { en: '/achievements', es: '/logros' },
+      about: { en: '/about', es: '/sobre-mi' },
+      contact: { en: '/contact', es: '/contacto' },
+      cv: { en: '/cv', es: '/cv' },
+    },
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -26,7 +46,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
       titleTemplate: '%s · MCEI-TZ',
       meta: [
         {

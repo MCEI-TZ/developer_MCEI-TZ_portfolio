@@ -145,6 +145,9 @@ pnpm typecheck
 | Proyectos | Casos de estudio solo en inglés por ahora. |
 | Contenido bilingüe | Carpetas `content/en/` y `content/es/` con los mismos nombres de archivo. Script de paridad en Fase 3. |
 | Redacción ES | Escrita por el propietario. |
+| i18n | `@nuxtjs/i18n` 10.7.0 adelantado a Fase 1. Ver `docs/adr/0001-i18n-with-nuxt-i18n.md`. |
+| Paleta | Pendiente de elegir entre las tres propuestas (A verde tecnológico, B verde esmeralda editorial, C menta y azul claro). |
+| Temas estacionales | Idea registrada para más adelante. No se implementa en el MVP. |
 | MVP | Experiencia: 2 (internado y puesto actual). Proyectos: 2–3, los más importantes. |
 
 ## Próximo paso
