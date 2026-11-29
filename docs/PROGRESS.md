@@ -73,12 +73,12 @@
 - [x] 1.2 Mapa de rutas y navegación — `docs/architecture/routes.md`
 - [x] 1.3 Modelo de contenido v1, relaciones y reglas de validación — `docs/architecture/content-model.md`
 - [x] 1.4 Tokens: color, tipografía, espaciado, radios, motion — `docs/architecture/design-tokens.md` y `main.css` en capas (sin sombras por ahora)
-- [ ] 1.5 Selección de fuentes e iconos; estrategia de carga
-- [ ] 1.6 Shell: header, footer, contenedor, grid, skip link
-- [ ] 1.7 Inventario de componentes y estados
-- [ ] 1.8 Wireframe y prototipo visual de home
-- [ ] 1.9 Baseline de accesibilidad y contraste
-- [ ] 1.10 ADRs: rendering, contenido, estilos, i18n, testing
+- [x] 1.5 Selección de fuentes e iconos; estrategia de carga — `docs/architecture/typography-and-icons.md`
+- [x] 1.6 Shell: header, footer, contenedor, grid, skip link — `app/layouts/default.vue` y `app/components/layout/`
+- [x] 1.7 Inventario de componentes y estados — `docs/architecture/components.md`
+- [x] 1.8 Wireframe y prototipo visual de home — `docs/architecture/home-wireframe.md` y `app/pages/index.vue`
+- [x] 1.9 Baseline de accesibilidad y contraste — `docs/architecture/accessibility.md`
+- [x] 1.10 ADRs: rendering, contenido, estilos, i18n, testing — `docs/adr/0001` a `0005`
 
 **Criterio de cierre:** prototipo de home aprobado, tokens implementados, shell navegable, ADRs escritos. Sin contenido final.
 
@@ -163,8 +163,8 @@ pnpm typecheck
 
 ## Próximo paso
 
-1. Revisar `docs/architecture/routes.md` y `docs/architecture/content-model.md`.
-2. Confirmar las preguntas abiertas de ambos documentos.
-3. Tras la aprobación: 1.4 (tokens), 1.5 (fuentes e iconos), 1.6 (shell), y después 1.7 a 1.10.
+1. Verificar lint, typecheck y build con los cambios de Fase 1.
+2. Publicar la rama, abrir PR y esperar revisión.
+3. Tras el merge, iniciar Fase 2 con la interfaz real sobre este shell y este modelo de contenido.
 
 Si se interrumpe la sesión, retomar desde la primera casilla sin marcar de Fase 1.
