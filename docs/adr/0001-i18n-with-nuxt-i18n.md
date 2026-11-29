@@ -18,6 +18,7 @@ Usar `@nuxtjs/i18n` 10.x con:
 - `customRoutes: 'config'`: los slugs traducidos se declaran en el bloque `pages` de `nuxt.config.ts`.
 - Textos de interfaz en `i18n/locales/en.json` y `i18n/locales/es.json`.
 - `useLocaleHead()` en `app/app.vue`, aplicado con `useHead`, para `lang`, `dir` y `hreflang`.
+- `SwitchLocalePathLink` dentro de un slot personalizado de `UDropdownMenu` para el selector de idioma del header.
 - `detectBrowserLanguage` desactivado: el idioma depende de la URL, no del navegador. Esto evita redirecciones inesperadas y mantiene la home predecible para buscadores.
 
 ## Consecuencias
@@ -40,3 +41,7 @@ Usar `@nuxtjs/i18n` 10.x con:
 - `/` devuelve `lang="en"`. `/es` devuelve `lang="es"` y textos en español.
 - `hreflang` emitido: `x-default`, `en` y `es`, con sus URLs.
 - Rutas no definidas (`/fr`) devuelven 404.
+- Prueba E2E con Playwright:
+  - `/projects` → `/es/proyectos` → `/projects`
+  - `/es/habilidades` → `/skills`
+  - Drawer: `/es/habilidades` → `/es/formacion`

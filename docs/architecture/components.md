@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `SiteHeader` | `app/components/layout/` | Implementado | Toolbar sticky, nav reducida, drawer y acciones |
 | `SiteFooter` | `app/components/layout/` | Implementado | Copyright y enlace a GitHub |
-| `LocaleSwitcher` | `app/components/layout/` | Implementado | Cambiar de idioma conservando la ruta |
+| `LocaleSwitcher` | `app/components/layout/` | Implementado | Dropdown de idiomas con `SwitchLocalePathLink` que conserva la ruta actual |
 | `SectionHeading` | `app/components/site/` | Implementado | Título y descripción de sección |
 | `PagePlaceholder` | `app/components/site/` | Implementado | Página vacía mientras llega el contenido real |
 | `ProjectCard` | `app/components/site/` | Previsto | Tarjeta editorial de proyecto |

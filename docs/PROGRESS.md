@@ -43,6 +43,7 @@
 | Fuentes | **Self-hosted** en `public/fonts/`; sin peticiones externas en runtime. |
 | Iconos | Lucide para interfaz y Simple Icons para logos de tecnología. |
 | Header | Sticky tipo toolbar: menú izquierda, logo centro, acciones derecha; nav reducida en escritorio. |
+| Selector de idioma | Dropdown alineado a la derecha; usa `SwitchLocalePathLink` en un slot personalizado y conserva la ruta actual. |
 | Drawer | Lateral izquierdo, con los ocho enlaces del mapa y iconos Lucide. |
 | Proyectos | Tarjetas editoriales a dos columnas. |
 | Experiencia | Tarjetas apiladas a dos columnas. |
