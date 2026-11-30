@@ -1,13 +1,18 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* Capa 1: primitivos de marca y tipografía. */
+/* Capa 1: tipografía. Se emiten las usadas por utilities. */
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: "Audiowide", ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-pixel: "VT323", ui-monospace, monospace;
+}
 
+/* Capa 1: primitivos de marca y movimiento.
+   La paleta va en un bloque @theme static para que Tailwind siempre
+   emita las variables, ya que los tokens semánticos las referencian
+   por var() y no mediante utilities. */
+@theme static {
   --color-brand-50: #eafff4;
   --color-brand-100: #cdfae4;
   --color-brand-200: #a3f3cf;
@@ -31,7 +36,7 @@
   --ui-radius: 0.375rem;
   --ui-container: 80rem;
 
-  --ui-primary: var(--ui-color-brand-900);
+  --ui-primary: var(--color-brand-900);
   --ui-secondary: #2f6f9f;
 
   --ui-bg: #f4fbf8;
@@ -52,7 +57,7 @@
 
 /* Capa 2: tokens semánticos del tema oscuro (Matrix). */
 .dark {
-  --ui-primary: var(--ui-color-brand-500);
+  --ui-primary: var(--color-brand-500);
   --ui-secondary: #4f98ca;
 
   --ui-bg: #0b0f0c;
