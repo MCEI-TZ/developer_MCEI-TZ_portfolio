@@ -8,17 +8,17 @@
   --font-display: "Audiowide", ui-sans-serif, system-ui, sans-serif;
   --font-pixel: "Silkscreen", ui-monospace, monospace;
 
-  --color-brand-50: #f0fff4;
-  --color-brand-100: #e0ffe8;
-  --color-brand-200: #c0ffd0;
-  --color-brand-300: #90ffaa;
-  --color-brand-400: #50ff85;
-  --color-brand-500: #00ff66;
-  --color-brand-600: #00e65a;
-  --color-brand-700: #00c94f;
-  --color-brand-800: #00a843;
-  --color-brand-900: #007a3d;
-  --color-brand-950: #005523;
+  --color-brand-50: #eafff4;
+  --color-brand-100: #cdfae4;
+  --color-brand-200: #a3f3cf;
+  --color-brand-300: #77edba;
+  --color-brand-400: #6fe0a4;
+  --color-brand-500: #50d890;
+  --color-brand-600: #36c57b;
+  --color-brand-700: #25a965;
+  --color-brand-800: #1d8a53;
+  --color-brand-900: #14663c;
+  --color-brand-950: #0b4227;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-fast: 150ms;
@@ -26,49 +26,49 @@
   --duration-slow: 400ms;
 }
 
-/* Capa 2: tokens semánticos del tema claro. Nuxt UI los consume. */
+/* Capa 2: tokens semánticos del tema claro (Mint). */
 :root {
   --ui-radius: 0.375rem;
   --ui-container: 80rem;
 
   --ui-primary: var(--ui-color-brand-900);
-  --ui-secondary: oklch(0.5 0.17 255);
+  --ui-secondary: #2f6f9f;
 
-  --ui-bg: oklch(0.985 0.003 250);
-  --ui-bg-muted: oklch(0.965 0.005 250);
+  --ui-bg: #f4fbf8;
+  --ui-bg-muted: #ecf6f1;
   --ui-bg-elevated: #ffffff;
-  --ui-bg-accented: oklch(0.93 0.008 250);
+  --ui-bg-accented: #e2efe9;
 
-  --ui-text: oklch(0.3 0.02 260);
-  --ui-text-muted: oklch(0.48 0.02 260);
-  --ui-text-dimmed: oklch(0.6 0.015 260);
-  --ui-text-toned: oklch(0.4 0.02 260);
-  --ui-text-highlighted: oklch(0.18 0.02 260);
+  --ui-text: #1d2a24;
+  --ui-text-muted: #4b5a52;
+  --ui-text-dimmed: #64736b;
+  --ui-text-toned: #33423b;
+  --ui-text-highlighted: #101b15;
 
-  --ui-border: oklch(0.9 0.008 250);
-  --ui-border-muted: oklch(0.93 0.006 250);
-  --ui-border-accented: oklch(0.85 0.01 250);
+  --ui-border: #d7e6de;
+  --ui-border-muted: #e0ece6;
+  --ui-border-accented: #c4d8cd;
 }
 
-/* Capa 2: tokens semánticos del tema oscuro. */
+/* Capa 2: tokens semánticos del tema oscuro (Matrix). */
 .dark {
-  --ui-primary: var(--ui-color-brand-400);
-  --ui-secondary: oklch(0.72 0.16 255);
+  --ui-primary: var(--ui-color-brand-500);
+  --ui-secondary: #4f98ca;
 
-  --ui-bg: oklch(0.145 0.01 260);
-  --ui-bg-muted: oklch(0.18 0.012 260);
-  --ui-bg-elevated: oklch(0.2 0.012 260);
-  --ui-bg-accented: oklch(0.25 0.015 260);
+  --ui-bg: #0b0f0c;
+  --ui-bg-muted: #121713;
+  --ui-bg-elevated: #272727;
+  --ui-bg-accented: #2f322f;
 
-  --ui-text: oklch(0.88 0.01 250);
-  --ui-text-muted: oklch(0.68 0.015 250);
-  --ui-text-dimmed: oklch(0.55 0.015 250);
-  --ui-text-toned: oklch(0.78 0.012 250);
-  --ui-text-highlighted: oklch(0.98 0.005 250);
+  --ui-text: #effffb;
+  --ui-text-muted: #b7c9c0;
+  --ui-text-dimmed: #8aa094;
+  --ui-text-toned: #d3e2da;
+  --ui-text-highlighted: #ffffff;
 
-  --ui-border: oklch(0.28 0.015 260);
-  --ui-border-muted: oklch(0.24 0.012 260);
-  --ui-border-accented: oklch(0.32 0.018 260);
+  --ui-border: #343936;
+  --ui-border-muted: #2c312e;
+  --ui-border-accented: #414744;
 }
 
 /* Capa 3: estilos base y accesibilidad de movimiento. */
