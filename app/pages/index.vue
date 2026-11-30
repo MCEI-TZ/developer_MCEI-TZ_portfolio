@@ -93,7 +93,7 @@ useSeoMeta({
               <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">
                 API gateway
               </h3>
-              <span class="font-mono text-xs text-dimmed">
+              <span class="font-pixel text-sm text-dimmed">
                 Backend
               </span>
             </div>
@@ -138,7 +138,7 @@ useSeoMeta({
               <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">
                 Data pipeline
               </h3>
-              <span class="font-mono text-xs text-dimmed">
+              <span class="font-pixel text-sm text-dimmed">
                 Data
               </span>
             </div>
@@ -189,7 +189,7 @@ useSeoMeta({
 
         <div class="mt-10 grid gap-6 md:grid-cols-2">
           <article class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8">
-            <p class="font-mono text-xs text-dimmed">2025 — Present</p>
+            <p class="font-pixel text-sm text-dimmed">2025 — Present</p>
             <h3 class="mt-3 font-display text-lg text-highlighted transition-colors group-hover:text-primary">
               Backend Engineer
             </h3>
@@ -203,7 +203,7 @@ useSeoMeta({
           </article>
 
           <article class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8">
-            <p class="font-mono text-xs text-dimmed">2024 — 2025</p>
+            <p class="font-pixel text-sm text-dimmed">2024 — 2025</p>
             <h3 class="mt-3 font-display text-lg text-highlighted transition-colors group-hover:text-primary">
               Backend Intern
             </h3>
@@ -276,7 +276,7 @@ useSeoMeta({
 
         <ul class="mt-10 divide-y divide-default">
           <li class="py-6 first:pt-0 last:pb-0">
-            <p class="font-mono text-xs text-dimmed">2020 — 2024</p>
+            <p class="font-pixel text-sm text-dimmed">2020 — 2024</p>
             <h3 class="mt-2 font-display text-lg text-highlighted">
               Bachelor of Science in Computer Science
             </h3>
@@ -296,7 +296,7 @@ useSeoMeta({
 
         <ul class="mt-10 divide-y divide-default">
           <li class="py-6 first:pt-0 last:pb-0">
-            <p class="font-mono text-xs text-dimmed">2025</p>
+            <p class="font-pixel text-sm text-dimmed">2025</p>
             <h3 class="mt-2 font-display text-lg text-highlighted">
               Internal reliability award
             </h3>
@@ -304,7 +304,7 @@ useSeoMeta({
           </li>
 
           <li class="py-6 first:pt-0 last:pb-0">
-            <p class="font-mono text-xs text-dimmed">2024</p>
+            <p class="font-pixel text-sm text-dimmed">2024</p>
             <h3 class="mt-2 font-display text-lg text-highlighted">
               Talk: Practical backend observability
             </h3>

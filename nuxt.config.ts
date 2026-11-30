@@ -36,9 +36,8 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Geist', weights: ['100 900'] },
-      { name: 'JetBrains Mono', weights: ['100 900'] },
       { name: 'Audiowide', weights: [400] },
-      { name: 'Silkscreen', weights: [400, 700] },
+      { name: 'VT323', weights: [400] },
     ],
   },
 
