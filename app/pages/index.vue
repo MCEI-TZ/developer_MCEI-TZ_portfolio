@@ -45,7 +45,16 @@ useSeoMeta({
         </div>
 
         <div class="lg:col-span-4 lg:border-l lg:border-default lg:pl-10">
-          <dl class="space-y-6 text-sm">
+          <img
+            :src="`/images/Neon_Matrix_Pixel_Portrait-removebg-preview.png`"
+            :alt="t('home.hero.avatarAlt')"
+            class="w-40 sm:w-48 lg:w-56 drop-shadow-[0_0_24px_rgba(80,216,144,0.35)] [image-rendering:pixelated]"
+            width="512"
+            height="512"
+            loading="eager"
+          >
+
+          <dl class="mt-8 space-y-6 text-sm">
             <div>
               <dt class="font-pixel text-xs text-dimmed">
                 {{ t('home.hero.statusNow') }}

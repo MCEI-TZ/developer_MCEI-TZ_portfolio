@@ -48,11 +48,22 @@ export default defineNuxtConfig({
   app: {
     head: {
       titleTemplate: '%s · MCEI-TZ',
+      htmlAttrs: {
+        lang: 'en',
+      },
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon_io/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon_io/favicon-32x32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon_io/favicon-16x16.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon_io/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/favicon_io/site.webmanifest' },
+      ],
       meta: [
         {
           name: 'description',
           content: 'Backend engineer portfolio: experience, projects and technical depth.',
         },
+        { name: 'theme-color', content: '#0b0f0c' },
       ],
     },
   },

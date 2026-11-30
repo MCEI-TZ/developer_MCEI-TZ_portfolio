@@ -28,7 +28,8 @@
       "statusFocus": "Enfoque",
       "statusFocusValue": "APIs, pipelines de datos, fiabilidad",
       "statusAvailability": "Disponibilidad",
-      "statusAvailabilityValue": "Abierto a oportunidades"
+      "statusAvailabilityValue": "Abierto a oportunidades",
+      "avatarAlt": "Retrato pixel art de MCEI-TZ"
     },
     "sections": {
       "projects": {
