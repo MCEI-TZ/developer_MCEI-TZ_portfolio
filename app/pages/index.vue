@@ -6,82 +6,143 @@ useSeoMeta({
   title: t('home.hero.eyebrow'),
   description: t('home.hero.description'),
 })
+
+/* Typewriter del título: escribe el texto al montar y respeta
+   prefers-reduced-motion mostrando el título completo. */
+const heroTitle = computed(() => t('home.hero.title'))
+const typedTitle = ref('')
+const typing = ref(true)
+
+let typeTimer: ReturnType<typeof setInterval> | null = null
+
+const finishTyping = () => {
+  if (typeTimer) {
+    clearInterval(typeTimer)
+    typeTimer = null
+  }
+  typedTitle.value = heroTitle.value
+  typing.value = false
+}
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finishTyping()
+    return
+  }
+
+  let index = 0
+  typeTimer = setInterval(() => {
+    index += 1
+    typedTitle.value = heroTitle.value.slice(0, index)
+    if (index >= heroTitle.value.length) {
+      finishTyping()
+    }
+  }, 45)
+})
+
+onBeforeUnmount(() => {
+  if (typeTimer) {
+    clearInterval(typeTimer)
+  }
+})
+
+watch(heroTitle, (value) => {
+  if (!typeTimer) {
+    typedTitle.value = value
+  }
+})
 </script>
 
 <template>
   <div>
-    <!-- Hero -->
+    <!-- Hero: terminal window -->
     <section class="border-b border-default">
-      <UContainer class="grid gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-8">
-          <p class="font-pixel text-sm text-primary">
-            {{ t('home.hero.eyebrow') }}
-          </p>
+      <UContainer class="py-20 sm:py-28">
+        <div
+          class="relative overflow-hidden rounded-xl border border-accented bg-elevated shadow-[0_0_48px_rgba(80,216,144,0.18)]"
+        >
+          <!-- Scanlines sutiles, solo en el hero -->
+          <div
+            class="pointer-events-none absolute inset-0 z-10 opacity-[0.35] [background:repeating-linear-gradient(to_bottom,transparent_0px,transparent_2px,rgba(255,255,255,0.025)_2px,rgba(255,255,255,0.025)_4px)]"
+            aria-hidden="true"
+          />
 
-          <h1
-            class="mt-6 text-balance font-display text-4xl leading-[1.1] tracking-tight text-highlighted sm:text-5xl lg:text-6xl"
-          >
-            {{ t('home.hero.title') }}
-          </h1>
-
-          <p class="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted">
-            {{ t('home.hero.description') }}
-          </p>
-
-          <div class="mt-10 flex flex-wrap gap-3">
-            <UButton
-              :to="localePath('projects')"
-              :label="t('home.hero.ctaProjects')"
-              size="lg"
-            />
-            <UButton
-              :to="localePath('contact')"
-              :label="t('home.hero.ctaContact')"
-              color="neutral"
-              variant="outline"
-              size="lg"
-            />
+          <!-- Barra de título estilo Warp -->
+          <div class="flex items-center gap-2 border-b border-default px-4 py-3">
+            <span class="size-3 rounded-full bg-error/70" aria-hidden="true" />
+            <span class="size-3 rounded-full bg-warning/70" aria-hidden="true" />
+            <span class="size-3 rounded-full bg-primary/70" aria-hidden="true" />
+            <span class="ml-2 font-pixel text-sm text-dimmed">mcei-tz</span>
           </div>
-        </div>
 
-        <div class="lg:col-span-4 lg:border-l lg:border-default lg:pl-10">
-          <img
-            :src="`/images/Neon_Matrix_Pixel_Portrait-removebg-preview.png`"
-            :alt="t('home.hero.avatarAlt')"
-            class="w-40 sm:w-48 lg:w-56 drop-shadow-[0_0_24px_rgba(80,216,144,0.35)] [image-rendering:pixelated]"
-            width="512"
-            height="512"
-            loading="eager"
-          >
+          <div class="relative flex flex-col-reverse gap-8 px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:px-12 lg:py-14">
+            <!-- Contenido del terminal -->
+            <div class="min-w-0 flex-1">
+              <p class="font-pixel text-lg text-secondary">
+                <span class="text-muted">$</span> whoami
+              </p>
 
-          <dl class="mt-8 space-y-6 text-sm">
-            <div>
-              <dt class="font-pixel text-xs text-dimmed">
-                {{ t('home.hero.statusNow') }}
-              </dt>
-              <dd class="mt-2 text-default">
-                {{ t('home.hero.statusNowValue') }}
-              </dd>
+              <h1
+                class="mt-4 text-balance font-display text-4xl leading-[1.1] tracking-tight text-primary sm:text-5xl lg:text-6xl"
+              >
+                <span class="sr-only">{{ t('home.hero.title') }}</span>
+                <span aria-hidden="true">{{ typedTitle }}<span
+                  v-if="typing"
+                  class="ml-1 inline-block cursor-blink font-pixel text-secondary"
+                >_</span></span>
+              </h1>
+
+              <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+                {{ t('home.hero.description') }}
+              </p>
+
+              <div class="mt-8 space-y-1.5 font-pixel text-sm text-dimmed">
+                <p># now: {{ t('home.hero.statusNowValue') }}</p>
+                <p># focus: {{ t('home.hero.statusFocusValue') }}</p>
+                <p>
+                  # availability: {{ t('home.hero.statusAvailabilityValue') }}<span
+                    v-if="!typing"
+                    class="ml-2 inline-block cursor-blink text-secondary"
+                  >_</span>
+                </p>
+              </div>
+
+              <div class="mt-10 flex flex-wrap gap-3">
+                <UButton
+                  :to="localePath('projects')"
+                  :label="t('home.hero.ctaProjects')"
+                  size="lg"
+                />
+                <UButton
+                  :to="localePath('contact')"
+                  :label="t('home.hero.ctaContact')"
+                  color="neutral"
+                  variant="outline"
+                  size="lg"
+                />
+              </div>
             </div>
 
-            <div>
-              <dt class="font-pixel text-xs text-dimmed">
-                {{ t('home.hero.statusFocus') }}
-              </dt>
-              <dd class="mt-2 text-default">
-                {{ t('home.hero.statusFocusValue') }}
-              </dd>
+            <!-- Avatar dentro de la ventana, adaptado al tema -->
+            <div class="flex shrink-0 justify-center lg:justify-end">
+              <img
+                src="/images/Neon_Matrix_Pixel_Portrait-removebg-preview.png"
+                :alt="t('home.hero.avatarAlt')"
+                class="hidden w-44 sm:w-52 lg:w-64 dark:block drop-shadow-[0_0_24px_rgba(80,216,144,0.4)] [image-rendering:pixelated]"
+                width="512"
+                height="512"
+                loading="eager"
+              >
+              <img
+                src="/images/Light Theme Pixel Avatar.png"
+                :alt="t('home.hero.avatarAlt')"
+                class="w-44 sm:w-52 lg:w-64 dark:hidden [image-rendering:pixelated]"
+                width="512"
+                height="512"
+                loading="eager"
+              >
             </div>
-
-            <div>
-              <dt class="font-pixel text-xs text-dimmed">
-                {{ t('home.hero.statusAvailability') }}
-              </dt>
-              <dd class="mt-2 text-default">
-                {{ t('home.hero.statusAvailabilityValue') }}
-              </dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </UContainer>
     </section>

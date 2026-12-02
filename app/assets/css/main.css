@@ -113,4 +113,28 @@
     outline: 2px solid var(--ui-primary);
     outline-offset: 2px;
   }
+
+  /* Cursor de terminal: parpadeo lento, estático con movimiento reducido. */
+  .cursor-blink {
+    animation: cursor-blink 1.2s steps(2) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-blink {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
