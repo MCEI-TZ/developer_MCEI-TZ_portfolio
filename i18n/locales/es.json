@@ -7,7 +7,8 @@
     "achievements": "Logros",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "cv": "CV"
+    "cv": "CV",
+    "home": "Inicio"
   },
   "site": {
     "skipToContent": "Ir al contenido",
@@ -91,5 +92,14 @@
       "title": "CV",
       "description": "Currículum imprimible y exportación JSON Resume."
     }
+  },
+  "footer": {
+    "tagline": "Ingeniero backend. Sistemas silenciosos bajo carga.",
+    "navTitle": "Navegacion",
+    "socialTitle": "Conecta",
+    "contactTitle": "Contacto",
+    "backTop": "Volver arriba",
+    "availability": "Abierto a oportunidades",
+    "location": "Mexico"
   }
 }

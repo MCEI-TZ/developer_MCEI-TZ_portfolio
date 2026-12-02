@@ -6,13 +6,16 @@ const localePath = useLocalePath()
 const drawerOpen = ref(false)
 
 const desktopItems = computed<NavigationMenuItem[]>(() => [
+  { label: t('nav.home'), to: localePath('index') },
+  { label: t('nav.about'), to: localePath('about') },
   { label: t('nav.projects'), to: localePath('projects') },
-  { label: t('nav.experience'), to: localePath('experience') },
   { label: t('nav.skills'), to: localePath('skills') },
   { label: t('nav.contact'), to: localePath('contact') },
+  { label: t('nav.cv'), to: localePath('cv') },
 ])
 
 const drawerItems = computed<NavigationMenuItem[]>(() => [
+  { label: t('nav.home'), icon: 'i-lucide-house', to: localePath('index') },
   { label: t('nav.projects'), icon: 'i-lucide-folder-open', to: localePath('projects') },
   { label: t('nav.experience'), icon: 'i-lucide-briefcase', to: localePath('experience') },
   { label: t('nav.skills'), icon: 'i-lucide-layers', to: localePath('skills') },
@@ -40,10 +43,18 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
       <div class="flex justify-center">
         <NuxtLink
           :to="localePath('index')"
-          class="font-display text-sm font-medium tracking-[0.08em] text-highlighted"
+          class="flex items-center gap-2 font-pixel text-base tracking-wide text-highlighted"
           :aria-label="t('site.home')"
         >
-          MCEI<span class="text-primary">·</span>TZ
+          <img
+            src="/favicon_io/favicon-32x32.png"
+            alt=""
+            width="24"
+            height="24"
+            class="size-6 [image-rendering:pixelated]"
+            aria-hidden="true"
+          >
+          <span>MCEI<span class="text-primary">·</span>TZ</span>
         </NuxtLink>
       </div>
 
@@ -62,7 +73,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
           v-for="item in desktopItems"
           :key="item.label"
           :to="item.to"
-          class="rounded-md px-2 py-1 text-sm text-muted transition-colors hover:bg-elevated/50 hover:text-highlighted focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+          class="rounded-md px-2 py-1 text-sm text-muted transition-colors hover:text-secondary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
           {{ item.label }}
         </NuxtLink>
@@ -72,8 +83,11 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
     <USlideover
       v-model:open="drawerOpen"
       side="left"
-      :title="t('site.menu')"
     >
+      <template #title>
+        <span class="font-pixel text-secondary">&gt; menu</span>
+      </template>
+
       <template #body>
         <UNavigationMenu
           :items="drawerItems"

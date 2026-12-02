@@ -7,7 +7,8 @@
     "achievements": "Achievements",
     "about": "About",
     "contact": "Contact",
-    "cv": "CV"
+    "cv": "CV",
+    "home": "Home"
   },
   "site": {
     "skipToContent": "Skip to content",
@@ -91,5 +92,14 @@
       "title": "CV",
       "description": "Printable résumé and JSON Resume export."
     }
+  },
+  "footer": {
+    "tagline": "Backend engineer. Systems that stay quiet under load.",
+    "navTitle": "Navigation",
+    "socialTitle": "Connect",
+    "contactTitle": "Contact",
+    "backTop": "Back to top",
+    "availability": "Open to opportunities",
+    "location": "Mexico"
   }
 }
