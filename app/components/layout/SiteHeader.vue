@@ -6,12 +6,11 @@ const localePath = useLocalePath()
 const drawerOpen = ref(false)
 
 const desktopItems = computed<NavigationMenuItem[]>(() => [
-  { label: t('nav.home'), to: localePath('index') },
-  { label: t('nav.about'), to: localePath('about') },
-  { label: t('nav.projects'), to: localePath('projects') },
-  { label: t('nav.skills'), to: localePath('skills') },
-  { label: t('nav.contact'), to: localePath('contact') },
-  { label: t('nav.cv'), to: localePath('cv') },
+  { label: t('nav.home'), icon: 'i-lucide-house', to: localePath('index') },
+  { label: t('nav.about'), icon: 'i-lucide-user', to: localePath('about') },
+  { label: t('nav.projects'), icon: 'i-lucide-folder-open', to: localePath('projects') },
+  { label: t('nav.skills'), icon: 'i-lucide-layers', to: localePath('skills') },
+  { label: t('nav.contact'), icon: 'i-lucide-mail', to: localePath('contact') },
 ])
 
 const drawerItems = computed<NavigationMenuItem[]>(() => [
@@ -23,7 +22,6 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
   { label: t('nav.achievements'), icon: 'i-lucide-award', to: localePath('achievements') },
   { label: t('nav.about'), icon: 'i-lucide-user', to: localePath('about') },
   { label: t('nav.contact'), icon: 'i-lucide-mail', to: localePath('contact') },
-  { label: t('nav.cv'), icon: 'i-lucide-file-text', to: localePath('cv') },
 ])
 </script>
 
@@ -59,6 +57,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
       </div>
 
       <div class="flex items-center gap-1">
+        <SiteCvDownloadButton icon-only />
         <LayoutLocaleSwitcher />
         <UColorModeButton />
       </div>
@@ -73,8 +72,13 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
           v-for="item in desktopItems"
           :key="item.label"
           :to="item.to"
-          class="rounded-md px-2 py-1 text-sm text-muted transition-colors hover:text-secondary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+          class="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
+          <UIcon
+            :name="item.icon!"
+            class="size-4"
+            aria-hidden="true"
+          />
           {{ item.label }}
         </NuxtLink>
       </UContainer>
@@ -85,7 +89,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
       side="left"
     >
       <template #title>
-        <span class="font-pixel text-secondary">&gt; menu</span>
+        <span class="font-pixel text-2xl text-primary">&gt; menu</span>
       </template>
 
       <template #body>

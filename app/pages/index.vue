@@ -111,11 +111,13 @@ watch(heroTitle, (value) => {
                 <UButton
                   :to="localePath('projects')"
                   :label="t('home.hero.ctaProjects')"
+                  icon="i-lucide-folder-open"
                   size="lg"
                 />
                 <UButton
                   :to="localePath('contact')"
                   :label="t('home.hero.ctaContact')"
+                  icon="i-lucide-mail"
                   color="neutral"
                   variant="outline"
                   size="lg"
@@ -123,24 +125,26 @@ watch(heroTitle, (value) => {
               </div>
             </div>
 
-            <!-- Avatar dentro de la ventana, adaptado al tema -->
+            <!-- Avatar enmarcado dentro de la ventana, adaptado al tema -->
             <div class="flex shrink-0 justify-center lg:justify-end">
-              <img
-                src="/images/Neon_Matrix_Pixel_Portrait-removebg-preview.png"
-                :alt="t('home.hero.avatarAlt')"
-                class="hidden w-44 sm:w-52 lg:w-64 dark:block drop-shadow-[0_0_24px_rgba(80,216,144,0.4)] [image-rendering:pixelated]"
-                width="512"
-                height="512"
-                loading="eager"
-              >
-              <img
-                src="/images/Light Theme Pixel Avatar.png"
-                :alt="t('home.hero.avatarAlt')"
-                class="w-44 sm:w-52 lg:w-64 dark:hidden [image-rendering:pixelated]"
-                width="512"
-                height="512"
-                loading="eager"
-              >
+              <div class="rounded-lg border border-accented bg-muted/40 p-3">
+                <img
+                  src="/images/Dark_Theme_Pixel_Avatar.webp"
+                  :alt="t('home.hero.avatarAlt')"
+                  class="hidden w-40 sm:w-48 lg:w-56 dark:block drop-shadow-[0_0_24px_rgba(80,216,144,0.4)] [image-rendering:pixelated] [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
+                  width="512"
+                  height="512"
+                  loading="eager"
+                >
+                <img
+                  src="/images/Light_Theme_Pixel_Avatar.webp"
+                  :alt="t('home.hero.avatarAlt')"
+                  class="w-40 sm:w-48 lg:w-56 dark:hidden [image-rendering:pixelated] [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
+                  width="512"
+                  height="512"
+                  loading="eager"
+                >
+              </div>
             </div>
           </div>
         </div>

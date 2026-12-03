@@ -18,5 +18,7 @@ const { t } = useI18n()
     </main>
 
     <LayoutSiteFooter />
+
+    <SiteBackToTopButton />
   </div>
 </template>
