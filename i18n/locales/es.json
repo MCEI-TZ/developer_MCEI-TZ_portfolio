@@ -7,8 +7,8 @@
     "achievements": "Logros",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "cv": "CV",
-    "home": "Inicio"
+    "home": "Inicio",
+    "cvDownload": "Descargar CV"
   },
   "site": {
     "skipToContent": "Ir al contenido",
@@ -87,10 +87,6 @@
     "contact": {
       "title": "Contacto",
       "description": "Cómo contactarme."
-    },
-    "cv": {
-      "title": "CV",
-      "description": "Currículum imprimible y exportación JSON Resume."
     }
   },
   "footer": {

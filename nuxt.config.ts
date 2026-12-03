@@ -21,7 +21,6 @@ export default defineNuxtConfig({
       achievements: { en: '/achievements', es: '/logros' },
       about: { en: '/about', es: '/sobre-mi' },
       contact: { en: '/contact', es: '/contacto' },
-      cv: { en: '/cv', es: '/cv' },
     },
   },
 

@@ -7,8 +7,8 @@
     "achievements": "Achievements",
     "about": "About",
     "contact": "Contact",
-    "cv": "CV",
-    "home": "Home"
+    "home": "Home",
+    "cvDownload": "Download CV"
   },
   "site": {
     "skipToContent": "Skip to content",
@@ -87,10 +87,6 @@
     "contact": {
       "title": "Contact",
       "description": "How to reach me."
-    },
-    "cv": {
-      "title": "CV",
-      "description": "Printable résumé and JSON Resume export."
     }
   },
   "footer": {
