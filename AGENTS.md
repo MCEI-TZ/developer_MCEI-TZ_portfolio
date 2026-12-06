@@ -34,6 +34,8 @@ Léelo antes de tocar cualquier archivo.
 - No modificar `LICENSE` ni el historial de Git.
 - No crear archivos fuera de la estructura acordada sin justificarlo.
 - No commitear secretos, `.env`, `.output`, `.nuxt`, `node_modules` ni artefactos de herramientas locales.
+- **Cada feature o mejora nueva requiere sus pruebas correspondientes** (unitarias y/o de integración con Vitest, además de la verificación manual con Playwright/ navegador). Sin pruebas no se da por hecha.
+- **Sin confirmación del usuario no se commitea.** Flujo obligatorio: implementar → probar (lint, typecheck, build, tests) → presentar el resultado al usuario → esperar su OK → recién entonces commit. Solo se exceptúa lo que el usuario pida commitear de inmediato.
 
 ### Antes de cerrar una tarea
 Ejecutar, como mínimo:
@@ -41,10 +43,11 @@ Ejecutar, como mínimo:
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test
 pnpm build
 ```
 
-Y añadir pruebas específicas de la tarea cuando existan (Fase 5: Vitest y Playwright).
+Las pruebas con Vitest forman parte del flujo desde el 2026-12-04 (adelantadas desde Fase 5 por decisión del propietario). Playwright E2E sigue siendo Fase 5.
 
 ## 4. Git
 
@@ -143,9 +146,24 @@ Criterios de selección: fuente oficial o muy instalada, actualizada, scripts re
 Herramientas MCP configuradas:
 - `nuxt` (`https://nuxt.com/mcp`, global): conectado. Usarlo antes que la búsqueda web para cualquier API de Nuxt.
 - `context7` (`https://mcp.context7.com/mcp/oauth`, global): conectado. Usarlo para librerías fuera de nuxt.com, como `@nuxtjs/i18n`, Tailwind, Zod, Vitest y Playwright.
-- `playwright` (`@playwright/mcp@0.0.86`, proyecto): conectado. Usarlo en diseño y UI para snapshots, screenshots, viewport y consola.
+- `playwright` (`@playwright/mcp@0.0.86`, proyecto): conectado. Usarlo en diseño y UI para snapshots, screenshots, viewport y consola. Nota: su disponibilidad ha variado entre sesiones; si no está, verificar visualmente con `pnpm dev` y pedir confirmación al usuario.
 
 Pendientes por fase: Vercel MCP en Fase 6. Ver `docs/PROGRESS.md`.
+
+### Composición de herramientas del proyecto (referencia rápida)
+
+| Capa | Herramienta | Uso actual |
+|---|---|---|
+| Framework | Nuxt 4 + Vue 3 + TypeScript | SSR/SSG híbrido |
+| UI | Nuxt UI 4 + Tailwind 4 (CSS-first, tokens en `main.css`) | Componentes y tema Matrix/Mint |
+| i18n | `@nuxtjs/i18n` 10.x | EN/ES con slugs traducidos |
+| Fuentes | `@nuxt/fonts` + archivos en `public/fonts/` | Geist, Audiowide, VT323 self-hosted |
+| Iconos | `@iconify-json/lucide` + `@iconify-json/simple-icons` | UI y logos tech, empaquetados locales |
+| Testing unitario/integración | Vitest + `@nuxt/test-utils` (`mountSuspended`) | Tests en `tests/` desde el 2026-12-04 |
+| Testing visual/E2E | Playwright MCP (manual); Playwright Test | Manual ahora, E2E en Fase 5 |
+| Lint/format | ESLint (`@nuxt/eslint`) + `pnpm lint` | En cada cambio |
+| CI | GitHub Actions: install, lint, typecheck, build (+ test) | En cada PR |
+| Docs | `docs/PROGRESS.md`, `docs/architecture/`, `docs/adr/` | Fuente de verdad |
 
 ## 7. Qué NO hacer sin preguntar
 
@@ -189,7 +207,30 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 | 2026-11-29 | `fix/i18n-locale-switcher` | Limpieza de skills y ajuste de MCP Playwright | `19fc8ca` |
 | 2026-11-29 | GitHub | Issue de Fase 2 con milestone, labels y asignado | Issue #7 |
 | 2026-11-29 | `feat/phase-2-design` | Rama creada desde `fix/i18n-locale-switcher` | Sin commit todavía |
+| 2026-12-01 | `feat/phase-2-design` | Paleta Matrix dark + Mint light (2.1) | `4eeb841` |
+| 2026-12-01 | `feat/phase-2-design` | Fix: paleta no emitida por tree-shaking de Tailwind (`@theme static`) | `b5798c6` |
+| 2026-12-01 | `feat/phase-2-design` | Tipografía final Geist/Audiowide/VT323 (2.2) | `929ead7` |
+| 2026-12-01 | `feat/phase-2-design` | Favicon + avatar pixel integrados (2.3) | `b8c8578` |
+| 2026-12-01 | `feat/phase-2-design` | Shell: nav 6 ítems + drawer `> menu` + footer informativo (2.4) | `1958e93` |
+| 2026-12-01 | `feat/phase-2-design` | Hero terminal estilo Warp con typewriter y avatars por tema (2.5) | `627d641` |
+| 2026-12-02 | `feat/phase-2-design` | CV generado en cliente (jsPDF), página `/cv` eliminada | `9a3bcda` |
+| 2026-12-02 | `feat/phase-2-design` | Refinamiento shell (hovers verdes, iconos, speed dial con anillo) y avatars webp | `69e85d2` |
+| 2026-12-03 | `feat/phase-2-design` | jsPDF retirado (revisión de seguridad pendiente), botón CV con toast "próximamente", menú de idiomas con banderas | `a8856a8` |
+| 2026-12-04 | `feat/phase-2-design` | Vitest + `@nuxt/test-utils` en el flujo (regla de confirmación antes de commit en este archivo) | Sin commit todavía |
 
 ### Observaciones de estado
 - El issue #1 conserva sus labels originales (`enhancement`, `good first issue`), a los que se añadió `phase:0`.
 - El token de GitHub ya permite crear y editar issues, labels y milestones. Confirmado el 2026-11-29.
+
+## 10. Registro de errores encontrados y soluciones
+
+Referencia histórica de bugs reales (no falsas alarmas) y cómo se resolvieron, para no repetir investigaciones:
+
+| Fecha | Error | Causa | Solución |
+|---|---|---|---|
+| 2026-12-01 | `--ui-primary` sin color desde Fase 1 (foco y botones primarios nunca fueron verdes de verdad) | Tailwind 4 tree-shakea variables de `@theme` no usadas por utilities; `--ui-color-brand-*` nunca se emitía y la referencia quedaba rota | Paleta en `@theme static` y referencias directas a `--color-brand-*` (commit `b5798c6`) |
+| 2026-12-01 | Outline del foco invisible en el skip link | Capas de Tailwind: `outline-style:none` de utilities anulaba el outline de `base` | Regla `:focus-visible` en `@layer components` + utilidades explícitas `focus-visible:outline-solid` |
+| 2026-12-01 | Favicon reemplazado "no se refleja" | `public/` se copia a `.output` solo al rebuild + caché agresiva del navegador | Rebuild y recarga forzada; verificar hash servido vs archivo |
+| 2026-12-02 | `[ERR_PNPM_IGNORED_BUILDS] core-js` tras instalar jsPDF | pnpm exige decisión explícita por script de postinstalación | `core-js: false` en `allowBuilds` (jsPDF se retiró después) |
+| 2026-12-02 | Speed dial "no vuelve arriba" en test | `window.scrollTo({ behavior: 'auto' })` hereda el `scroll-behavior: smooth` del CSS (`auto` = valor CSS) | En tests usar `behavior: 'instant'`; el componente estaba correcto |
+| 2026-11-29 | Logs `VUE_ROUTER_R0004 ... /_nuxt/` en consola | Sesión vieja de `pnpm dev`, no defecto del código | Ignorar/matar procesos antiguos |
