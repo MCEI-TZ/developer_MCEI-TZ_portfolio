@@ -26,6 +26,17 @@ const notifyComingSoon = () => {
     color="neutral"
     variant="outline"
     size="sm"
+    class="hidden sm:inline-flex"
+    @click="notifyComingSoon"
+  />
+
+  <UButton
+    icon="i-lucide-file-down"
+    :aria-label="t('nav.cvDownload')"
+    color="neutral"
+    variant="outline"
+    size="sm"
+    class="sm:hidden"
     @click="notifyComingSoon"
   />
 </template>

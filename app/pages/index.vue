@@ -261,34 +261,44 @@ watch(heroTitle, (value) => {
           :description="t('home.sections.experience.description')"
         />
 
-        <div class="mt-10 grid gap-6 md:grid-cols-2">
-          <article class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8">
-            <p class="font-pixel text-sm text-dimmed">2025 — Present</p>
-            <h3 class="mt-3 font-display text-lg text-highlighted transition-colors group-hover:text-primary">
-              Backend Engineer
-            </h3>
-            <p class="mt-1 text-sm text-muted">Example Company</p>
+        <ol class="mt-12 space-y-10">
+          <li class="grid gap-3 border-l-2 border-accented pl-6 transition-colors hover:border-primary md:grid-cols-[11rem_1fr] md:gap-10">
+            <p class="font-pixel text-base text-secondary md:pt-1">
+              2025 — Present
+            </p>
 
-            <ul class="mt-4 space-y-2 text-sm text-muted">
-              <li>Designed service contracts and data models.</li>
-              <li>Reduced p95 latency by 30%.</li>
-              <li>Introduced structured logging and tracing.</li>
-            </ul>
-          </article>
+            <div>
+              <h3 class="font-display text-lg text-highlighted transition-colors hover:text-primary">
+                Backend Engineer
+              </h3>
+              <p class="mt-1 text-sm text-muted">Example Company</p>
 
-          <article class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8">
-            <p class="font-pixel text-sm text-dimmed">2024 — 2025</p>
-            <h3 class="mt-3 font-display text-lg text-highlighted transition-colors group-hover:text-primary">
-              Backend Intern
-            </h3>
-            <p class="mt-1 text-sm text-muted">Example Startup</p>
+              <ul class="mt-4 space-y-2 text-sm text-muted">
+                <li>Designed service contracts and data models.</li>
+                <li>Reduced p95 latency by 30%.</li>
+                <li>Introduced structured logging and tracing.</li>
+              </ul>
+            </div>
+          </li>
 
-            <ul class="mt-4 space-y-2 text-sm text-muted">
-              <li>Built internal endpoints for reporting.</li>
-              <li>Wrote integration tests for billing flows.</li>
-            </ul>
-          </article>
-        </div>
+          <li class="grid gap-3 border-l-2 border-accented pl-6 transition-colors hover:border-primary md:grid-cols-[11rem_1fr] md:gap-10">
+            <p class="font-pixel text-base text-secondary md:pt-1">
+              2024 — 2025
+            </p>
+
+            <div>
+              <h3 class="font-display text-lg text-highlighted transition-colors hover:text-primary">
+                Backend Intern
+              </h3>
+              <p class="mt-1 text-sm text-muted">Example Startup</p>
+
+              <ul class="mt-4 space-y-2 text-sm text-muted">
+                <li>Built internal endpoints for reporting.</li>
+                <li>Wrote integration tests for billing flows.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
       </UContainer>
     </section>
 
@@ -302,7 +312,10 @@ watch(heroTitle, (value) => {
 
         <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h3 class="font-pixel text-xs text-dimmed">Languages</h3>
+            <h3 class="flex items-center gap-2 font-pixel text-base text-primary">
+              <UIcon name="i-lucide-code-xml" class="size-4" aria-hidden="true" />
+              Languages
+            </h3>
             <div class="mt-3 flex flex-wrap gap-2">
               <UBadge icon="i-simple-icons-typescript" label="TypeScript" color="neutral" variant="subtle" />
               <UBadge icon="i-simple-icons-python" label="Python" color="neutral" variant="subtle" />
@@ -311,7 +324,10 @@ watch(heroTitle, (value) => {
           </div>
 
           <div>
-            <h3 class="font-pixel text-xs text-dimmed">Data</h3>
+            <h3 class="flex items-center gap-2 font-pixel text-base text-primary">
+              <UIcon name="i-lucide-database" class="size-4" aria-hidden="true" />
+              Data
+            </h3>
             <div class="mt-3 flex flex-wrap gap-2">
               <UBadge icon="i-simple-icons-postgresql" label="PostgreSQL" color="neutral" variant="subtle" />
               <UBadge icon="i-simple-icons-redis" label="Redis" color="neutral" variant="subtle" />
@@ -320,7 +336,10 @@ watch(heroTitle, (value) => {
           </div>
 
           <div>
-            <h3 class="font-pixel text-xs text-dimmed">Infrastructure</h3>
+            <h3 class="flex items-center gap-2 font-pixel text-base text-primary">
+              <UIcon name="i-lucide-server" class="size-4" aria-hidden="true" />
+              Infrastructure
+            </h3>
             <div class="mt-3 flex flex-wrap gap-2">
               <UBadge icon="i-simple-icons-docker" label="Docker" color="neutral" variant="subtle" />
               <UBadge icon="i-simple-icons-githubactions" label="GitHub Actions" color="neutral" variant="subtle" />
@@ -329,7 +348,10 @@ watch(heroTitle, (value) => {
           </div>
 
           <div>
-            <h3 class="font-pixel text-xs text-dimmed">Practices</h3>
+            <h3 class="flex items-center gap-2 font-pixel text-base text-primary">
+              <UIcon name="i-lucide-flask-conical" class="size-4" aria-hidden="true" />
+              Practices
+            </h3>
             <div class="mt-3 flex flex-wrap gap-2">
               <UBadge icon="i-lucide-activity" label="Observability" color="neutral" variant="subtle" />
               <UBadge icon="i-lucide-flask-conical" label="Testing" color="neutral" variant="subtle" />
@@ -368,50 +390,28 @@ watch(heroTitle, (value) => {
           :description="t('home.sections.achievements.description')"
         />
 
-        <ul class="mt-10 divide-y divide-default">
-          <li class="py-6 first:pt-0 last:pb-0">
-            <p class="font-pixel text-sm text-dimmed">2025</p>
-            <h3 class="mt-2 font-display text-lg text-highlighted">
-              Internal reliability award
-            </h3>
-            <p class="mt-1 text-sm text-muted">Example Company</p>
+        <!-- MUESTRA (S6): formato log/terminal -->
+        <ol class="mt-12 space-y-6">
+          <li class="flex gap-6 border-l-2 border-accented pl-6 transition-colors hover:border-primary">
+            <span class="font-pixel text-base text-secondary">2025</span>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg text-highlighted">
+                Internal reliability award
+              </h3>
+              <p class="mt-1 text-sm text-muted">Example Company</p>
+            </div>
           </li>
 
-          <li class="py-6 first:pt-0 last:pb-0">
-            <p class="font-pixel text-sm text-dimmed">2024</p>
-            <h3 class="mt-2 font-display text-lg text-highlighted">
-              Talk: Practical backend observability
-            </h3>
-            <p class="mt-1 text-sm text-muted">Example Meetup</p>
+          <li class="flex gap-6 border-l-2 border-accented pl-6 transition-colors hover:border-primary">
+            <span class="font-pixel text-base text-secondary">2024</span>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg text-highlighted">
+                Talk: Practical backend observability
+              </h3>
+              <p class="mt-1 text-sm text-muted">Example Meetup</p>
+            </div>
           </li>
-        </ul>
-      </UContainer>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="scroll-mt-28">
-      <UContainer class="py-20">
-        <SiteSectionHeading
-          :title="t('home.sections.contact.title')"
-          :description="t('home.sections.contact.description')"
-        />
-
-        <div class="mt-10 flex flex-wrap gap-3">
-          <UButton
-            :to="localePath('contact')"
-            :label="t('home.hero.ctaContact')"
-            size="lg"
-          />
-          <UButton
-            to="https://github.com/MCEI-TZ"
-            target="_blank"
-            rel="noopener noreferrer"
-            label="GitHub"
-            color="neutral"
-            variant="outline"
-            size="lg"
-          />
-        </div>
+        </ol>
       </UContainer>
     </section>
   </div>

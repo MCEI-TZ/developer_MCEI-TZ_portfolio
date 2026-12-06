@@ -138,3 +138,21 @@
     opacity: 0;
   }
 }
+
+/* Selector de idiomas en móvil: solo la bandera, sin flecha, botón
+   compacto al tamaño de la bandera. Fuera de las capas: las
+   utilities (flex, ps-9/pe-9) viven en la capa utilities, que
+   siempre gana a components, y el botón lleva él mismo la clase
+   locale-select (no sirve un selector de descendiente). */
+@media (width <= 639.5px) {
+  .locale-select {
+    width: 2.75rem;
+    height: 2.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .locale-select [data-slot="value"],
+  .locale-select [data-slot="trailing"] {
+    display: none;
+  }
+}

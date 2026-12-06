@@ -20,7 +20,8 @@ const navLinks = computed(() => [
         <!-- Identidad -->
         <div class="lg:col-span-5">
           <div class="flex items-center gap-2">
-            <img src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
+            <img
+src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
               class="size-6 [image-rendering:pixelated]" aria-hidden="true">
             <p class="font-pixel text-lg text-highlighted">
               MCEI<span class="text-primary">·</span>TZ
@@ -49,7 +50,8 @@ const navLinks = computed(() => [
           </h3>
           <ul class="mt-4 space-y-2 text-sm">
             <li v-for="link in navLinks" :key="link.to">
-              <NuxtLink :to="link.to"
+              <NuxtLink
+:to="link.to"
                 class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
                 <UIcon :name="link.icon" class="size-4" aria-hidden="true" />
                 {{ link.label }}
@@ -65,14 +67,16 @@ const navLinks = computed(() => [
           </h3>
           <ul class="mt-4 space-y-2 text-sm">
             <li>
-              <NuxtLink to="https://github.com/MCEI-TZ" target="_blank" rel="noopener noreferrer"
+              <NuxtLink
+to="https://github.com/MCEI-TZ" target="_blank" rel="noopener noreferrer"
                 class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
                 <UIcon name="i-simple-icons-github" class="size-4" aria-hidden="true" />
                 GitHub
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink :to="localePath('contact')"
+              <NuxtLink
+:to="localePath('contact')"
                 class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
                 <UIcon name="i-lucide-mail" class="size-4" aria-hidden="true" />
                 {{ t('footer.contactTitle') }}
