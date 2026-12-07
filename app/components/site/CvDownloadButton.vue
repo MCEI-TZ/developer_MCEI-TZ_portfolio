@@ -14,6 +14,9 @@ const notifyComingSoon = () => {
     title: t('nav.cvComingSoon'),
     icon: 'i-lucide-file-down',
     color: 'primary',
+    ui: {
+      title: 'font-pixel text-base',
+    },
   })
 }
 </script>

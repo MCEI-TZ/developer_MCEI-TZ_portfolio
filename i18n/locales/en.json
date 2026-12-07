@@ -16,7 +16,8 @@
     "home": "MCEI-TZ — Home",
     "menu": "Menu",
     "language": "Change language",
-    "footerNote": "Backend engineer portfolio"
+    "footerNote": "Backend engineer portfolio",
+    "loading": "Loading the system…"
   },
   "home": {
     "hero": {

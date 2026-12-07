@@ -156,3 +156,90 @@
     display: none;
   }
 }
+
+/* 2.7 — Feedback de pulsación y transición para todos los botones.
+   Sin capa para ganar a las utilities de transición de Nuxt UI. */
+[data-slot="base"]:not(:disabled) {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, opacity, box-shadow, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+[data-slot="base"]:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* 2.7 — Micro-feedback al cambiar de tema: el fondo y el header
+   cambian de color suavemente. */
+body {
+  transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+
+header,
+footer {
+  transition: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+}
+
+/* 2.7 — Aparición de secciones al entrar en el viewport.
+   Las clases las añade JS solo cuando el movimiento está permitido. */
+main section {
+  transition: opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard);
+}
+
+main section.section-hidden {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+main section.section-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 2.7 — Barra de progreso de lectura (componente ScrollProgress). */
+.scroll-progress {
+  transition: transform 80ms linear;
+}
+
+/* 2.7 — Transición de página (cambios de ruta e idioma). */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* Splash screen: barra indeterminada mientras cargan los recursos.
+   Anima transform (composición en GPU), nunca left/top: animar
+   propiedades de layout traba el hilo principal en cada frame. */
+.splash-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-bar::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inline-size: 40%;
+  background: var(--ui-primary);
+  animation: splash-slide 1s var(--ease-standard) infinite;
+}
+
+@keyframes splash-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}

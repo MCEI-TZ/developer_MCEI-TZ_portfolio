@@ -16,7 +16,8 @@
     "home": "MCEI-TZ — Inicio",
     "menu": "Menú",
     "language": "Cambiar idioma",
-    "footerNote": "Portafolio de ingeniero backend"
+    "footerNote": "Portafolio de ingeniero backend",
+    "loading": "Cargando el sistema…"
   },
   "home": {
     "hero": {

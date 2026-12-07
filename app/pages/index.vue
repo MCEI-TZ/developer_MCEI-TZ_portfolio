@@ -51,6 +51,34 @@ watch(heroTitle, (value) => {
     typedTitle.value = value
   }
 })
+
+/* 2.7 — Aparición suave de secciones al entrar en el viewport.
+   Solo se activa si el usuario permite movimiento. */
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return
+  }
+  if (typeof IntersectionObserver === 'undefined') {
+    return
+  }
+
+  const sections = [...document.querySelectorAll<HTMLElement>('main section')]
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('section-visible')
+        observer.unobserve(entry.target)
+      }
+    }
+  }, { threshold: 0.08 })
+
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top > window.innerHeight) {
+      section.classList.add('section-hidden')
+      observer.observe(section)
+    }
+  }
+})
 </script>
 
 <template>
@@ -161,7 +189,7 @@ watch(heroTitle, (value) => {
 
         <div class="mt-10 grid gap-6 md:grid-cols-2">
           <article
-            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8"
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 sm:p-8"
           >
             <div class="flex items-baseline justify-between gap-4">
               <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">
@@ -206,7 +234,7 @@ watch(heroTitle, (value) => {
           </article>
 
           <article
-            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-colors hover:border-primary/60 sm:p-8"
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 sm:p-8"
           >
             <div class="flex items-baseline justify-between gap-4">
               <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">

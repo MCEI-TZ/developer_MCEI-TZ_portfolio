@@ -45,6 +45,7 @@ export default defineNuxtConfig({
   },
 
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       titleTemplate: '%s · MCEI-TZ',
       htmlAttrs: {
@@ -56,6 +57,10 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon_io/favicon-16x16.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon_io/apple-touch-icon.png' },
         { rel: 'manifest', href: '/favicon_io/site.webmanifest' },
+      ],
+      noscript: [
+        // Sin JS no hay hidratación: ocultar el splash para no bloquear.
+        { innerHTML: '<style>#splash { display: none; }</style>' },
       ],
       meta: [
         {
