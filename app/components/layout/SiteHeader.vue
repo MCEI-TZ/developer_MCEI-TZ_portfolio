@@ -67,7 +67,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
       class="hidden border-t border-default lg:block"
       aria-label="Primary"
     >
-      <UContainer class="flex h-12 items-center justify-center gap-6">
+      <UContainer class="flex h-12 items-center justify-center gap-4 xl:gap-6">
         <NuxtLink
           v-for="item in desktopItems"
           :key="item.label"

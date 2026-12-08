@@ -16,9 +16,9 @@ const navLinks = computed(() => [
 <template>
   <UFooter>
     <template #top>
-      <UContainer class="grid gap-10 py-10 lg:grid-cols-12">
-        <!-- Identidad -->
-        <div class="lg:col-span-5">
+      <UContainer class="grid grid-cols-2 gap-x-6 gap-y-10 py-10 lg:grid-cols-12">
+        <!-- Identidad: fila completa en móvil -->
+        <div class="col-span-2 lg:col-span-5">
           <div class="flex items-center gap-2">
             <img
 src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
@@ -43,7 +43,7 @@ src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
           </p>
         </div>
 
-        <!-- Navegación -->
+        <!-- Navegación: media columna en móvil -->
         <nav class="lg:col-span-3" :aria-label="t('footer.navTitle')">
           <h3 class="font-pixel text-lg text-default">
             {{ t('footer.navTitle') }}
@@ -60,8 +60,8 @@ src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
           </ul>
         </nav>
 
-        <!-- Conexiones -->
-        <div class="lg:col-span-4">
+        <!-- Conexiones: media columna en móvil -->
+        <div class="lg:col-span-4 self-start">
           <h3 class="font-pixel text-lg text-default">
             {{ t('footer.socialTitle') }}
           </h3>

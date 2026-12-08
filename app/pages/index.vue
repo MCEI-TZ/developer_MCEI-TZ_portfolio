@@ -153,13 +153,14 @@ onMounted(() => {
               </div>
             </div>
 
-            <!-- Avatar enmarcado dentro de la ventana, adaptado al tema -->
+            <!-- Avatar enmarcado dentro de la ventana, adaptado al tema.
+                 Más pequeño en móvil para dar protagonismo al texto. -->
             <div class="flex shrink-0 justify-center lg:justify-end">
               <div class="rounded-lg border border-accented bg-muted/40 p-3">
                 <img
                   src="/images/Dark_Theme_Pixel_Avatar.webp"
                   :alt="t('home.hero.avatarAlt')"
-                  class="hidden w-40 sm:w-48 lg:w-56 dark:block drop-shadow-[0_0_24px_rgba(80,216,144,0.4)] [image-rendering:pixelated] [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
+                  class="hidden w-28 sm:w-48 lg:w-56 dark:block drop-shadow-[0_0_24px_rgba(80,216,144,0.4)] [image-rendering:pixelated] [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
                   width="512"
                   height="512"
                   loading="eager"
@@ -167,7 +168,7 @@ onMounted(() => {
                 <img
                   src="/images/Light_Theme_Pixel_Avatar.webp"
                   :alt="t('home.hero.avatarAlt')"
-                  class="w-40 sm:w-48 lg:w-56 dark:hidden [image-rendering:pixelated] [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
+                  class="w-28 sm:w-48 lg:w-56 dark:hidden [image-rendering:pixelated] [mask-image:linear-gradient(to_bottom,black_78%,transparent_98%)]"
                   width="512"
                   height="512"
                   loading="eager"
@@ -189,7 +190,7 @@ onMounted(() => {
 
         <div class="mt-10 grid gap-6 md:grid-cols-2">
           <article
-            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 sm:p-8"
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 active:-translate-y-0.5 active:border-primary/60 sm:p-8"
           >
             <div class="flex items-baseline justify-between gap-4">
               <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">
@@ -234,7 +235,7 @@ onMounted(() => {
           </article>
 
           <article
-            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 sm:p-8"
+            class="group rounded-lg border border-default bg-elevated/50 p-6 transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10 active:-translate-y-0.5 active:border-primary/60 sm:p-8"
           >
             <div class="flex items-baseline justify-between gap-4">
               <h3 class="font-display text-lg text-highlighted transition-colors group-hover:text-primary">

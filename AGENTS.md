@@ -35,6 +35,7 @@ Léelo antes de tocar cualquier archivo.
 - No crear archivos fuera de la estructura acordada sin justificarlo.
 - No commitear secretos, `.env`, `.output`, `.nuxt`, `node_modules` ni artefactos de herramientas locales.
 - **Cada feature o mejora nueva requiere sus pruebas correspondientes** (unitarias y/o de integración con Vitest, además de la verificación manual con Playwright/ navegador). Sin pruebas no se da por hecha.
+- **Consola del navegador:** los **errores** son bloqueantes y se corrigen siempre antes de cerrar una tarea. Los **warnings** deben revisarse y resolverse cuando sea posible; si se decide dejar alguno, se anota el motivo en el registro de errores de la sección 10.
 - **Sin confirmación del usuario no se commitea.** Flujo obligatorio: implementar → probar (lint, typecheck, build, tests) → presentar el resultado al usuario → esperar su OK → recién entonces commit. Solo se exceptúa lo que el usuario pida commitear de inmediato.
 
 ### Antes de cerrar una tarea
