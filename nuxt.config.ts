@@ -68,6 +68,16 @@ export default defineNuxtConfig({
           content: 'Backend engineer portfolio: experience, projects and technical depth.',
         },
         { name: 'theme-color', content: '#0b0f0c' },
+        /* Vista previa al compartir enlaces (WhatsApp, Discord, LinkedIn).
+           og:image debe ser absoluta: se resuelve al dominio en Fase 6. */
+        { property: 'og:title', content: 'MCEI-TZ · Backend Engineer' },
+        {
+          property: 'og:description',
+          content: 'Backend engineer portfolio: experience, projects and technical depth.',
+        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:image', content: '/images/og-image.png' },
+        { name: 'twitter:card', content: 'summary_large_image' },
       ],
     },
   },

@@ -24,7 +24,8 @@
 | Logros | `/achievements` | `/es/logros` | `achievements`, `publications` | Prerender | Sí |
 | Sobre mí | `/about` | `/es/sobre-mi` | `pages/about` | Prerender | Sí |
 | Contacto | `/contact` | `/es/contacto` | `profile` | Prerender | Sí |
-| CV imprimible | `/cv` | `/es/cv` | `profile`, `experience`, `education`, `skills`, `projects` | Prerender | Sí |
+
+**CV (cambio 2026-12-02):** la página `/cv` **fue eliminada**. El CV se descarga desde un botón (`CvDownloadButton`) en header y footer. La generación del PDF en cliente entra tras revisión de seguridad (fase posterior); mientras tanto el botón informa que estará disponible pronto. `/cv.json` (JSON Resume) se mantiene previsto para Fase 3/4.
 
 ## Rutas técnicas
 
@@ -38,21 +39,20 @@
 Notas:
 - `/api/portfolio.json` se implementa en Fase 3. Se documenta aquí para que el modelo de contenido lo considere.
 - No hay ruta de IA. Queda fuera de alcance según la decisión de la Fase 0.
+- `sitemap.xml` y `robots.txt` esperan al dominio real (Fase 6).
 
 ## Menú principal
 
-Orden en escritorio: **Proyectos · Experiencia · Stack · Formación · Logros · Sobre mí · Contacto · CV**. Los ocho elementos son visibles a la vez.
+Orden en escritorio (nav visible ≥1024px): **Inicio · Sobre mí · Proyectos · Stack · Contacto**, más botón "Descargar CV" junto a idioma y tema en la barra superior.
 
-- Por ser ocho elementos, el diseño del header (Fase 1.6) debe comprobar que caben en escritorio sin solaparse; se valida en 1024 px y 1280 px.
-- Por debajo del breakpoint de escritorio: menú desplegable tipo sheet con los ocho elementos, accesible por teclado.
-- Selector de idioma junto al selector de tema.
-- Logo `MCEI-TZ` enlaza a la home del idioma actual.
+- Por debajo de 1024px: drawer lateral izquierdo con prompt `> menu` y los nueve enlaces (incluye Home).
+- Selector de idioma tipo *country picker* (`USelectMenu`) con banderas; en móvil muestra solo la bandera.
+- Logo `MCEI-TZ` (favicon pixel + VT323) enlaza a la home del idioma actual.
 
 ## Pie de página
 
-- Enlaces de contacto y redes (correo, GitHub, LinkedIn).
-- Enlace a `/cv` y a `/cv.json`.
-- Año y nota de la versión del sitio.
+- Informativo: identidad + tagline, disponibilidad, ubicación, navegación (6 rutas), GitHub/Contacto/CV, y nota de copyright.
+- El "volver arriba" es un botón flotante (*speed dial*) con anillo de progreso de scroll, no parte del footer.
 
 ## Idioma
 

@@ -217,7 +217,12 @@ Cada cambio relevante se anota aquí con fecha, rama, commit y resumen.
 | 2026-12-02 | `feat/phase-2-design` | CV generado en cliente (jsPDF), página `/cv` eliminada | `9a3bcda` |
 | 2026-12-02 | `feat/phase-2-design` | Refinamiento shell (hovers verdes, iconos, speed dial con anillo) y avatars webp | `69e85d2` |
 | 2026-12-03 | `feat/phase-2-design` | jsPDF retirado (revisión de seguridad pendiente), botón CV con toast "próximamente", menú de idiomas con banderas | `a8856a8` |
-| 2026-12-04 | `feat/phase-2-design` | Vitest + `@nuxt/test-utils` en el flujo (regla de confirmación antes de commit en este archivo) | Sin commit todavía |
+| 2026-12-04 | `feat/phase-2-design` | Vitest + `@nuxt/test-utils` en el flujo (regla de confirmación antes de commit en este archivo) | `c3a85e2` |
+| 2026-12-04 | `feat/phase-2-design` | Secciones 2.6 finales (experiencia/logros log, skills VT323, sin contacto en home) + selector idiomas móvil | `223791d` |
+| 2026-12-06 | `feat/phase-2-design` | Estados interactivos 2.7 (presión, lift, barra progreso, reveal, toast VT323, transiciones) + splash terminal | `a3d5083` |
+| 2026-12-08 | `feat/phase-2-design` | Responsive 2.8 (avatar móvil, footer 2 columnas, nav compacta, touch) | `57152c8` |
+| 2026-12-09 | `feat/phase-2-design` | Accesibilidad 2.9 (foco dashed uniforme, contraste AA con script, teclado) | `06be42c` |
+| 2026-12-09 | `feat/phase-2-design` | SEO 2.10 (og:image 1200×630 + Open Graph) y documentación de Fase 2 al día | Sin commit todavía |
 
 ### Observaciones de estado
 - El issue #1 conserva sus labels originales (`enhancement`, `good first issue`), a los que se añadió `phase:0`.
