@@ -52,7 +52,7 @@ src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
             <li v-for="link in navLinks" :key="link.to">
               <NuxtLink
 :to="link.to"
-                class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-dashed focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
                 <UIcon :name="link.icon" class="size-4" aria-hidden="true" />
                 {{ link.label }}
               </NuxtLink>
@@ -69,7 +69,7 @@ src="/favicon_io/favicon-32x32.png" alt="" width="24" height="24"
             <li>
               <NuxtLink
 to="https://github.com/MCEI-TZ" target="_blank" rel="noopener noreferrer"
-                class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-dashed focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
                 <UIcon name="i-simple-icons-github" class="size-4" aria-hidden="true" />
                 GitHub
               </NuxtLink>
@@ -77,7 +77,7 @@ to="https://github.com/MCEI-TZ" target="_blank" rel="noopener noreferrer"
             <li>
               <NuxtLink
 :to="localePath('contact')"
-                class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                class="flex items-center gap-2 text-muted transition-colors hover:text-primary focus-visible:outline-dashed focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
                 <UIcon name="i-lucide-mail" class="size-4" aria-hidden="true" />
                 {{ t('footer.contactTitle') }}
               </NuxtLink>

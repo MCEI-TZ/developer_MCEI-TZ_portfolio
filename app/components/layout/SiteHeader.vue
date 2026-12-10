@@ -57,7 +57,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
       </div>
 
       <div class="flex items-center gap-1">
-        <SiteCvDownloadButton icon-only />
+        <SiteCvDownloadButton />
         <LayoutLocaleSwitcher />
         <UColorModeButton />
       </div>
@@ -72,7 +72,7 @@ const drawerItems = computed<NavigationMenuItem[]>(() => [
           v-for="item in desktopItems"
           :key="item.label"
           :to="item.to"
-          class="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted transition-colors hover:text-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+          class="flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted transition-colors hover:text-primary focus-visible:outline-dashed focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
           <UIcon
             :name="item.icon!"

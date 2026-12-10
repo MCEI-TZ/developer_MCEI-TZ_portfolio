@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
     <button
       v-if="visible"
       type="button"
-      class="group fixed bottom-6 right-6 z-50 flex size-12 items-center justify-center rounded-full border border-accented bg-elevated shadow-lg transition-colors hover:border-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+      class="group fixed bottom-6 right-6 z-50 flex size-12 items-center justify-center rounded-full border border-accented bg-elevated shadow-lg transition-colors hover:border-primary focus-visible:outline-dashed focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
       :aria-label="t('footer.backTop')"
       @click="backToTop"
     >

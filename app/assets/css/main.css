@@ -52,7 +52,8 @@
 
   --ui-border: #d7e6de;
   --ui-border-muted: #e0ece6;
-  --ui-border-accented: #c4d8cd;
+  /* 1.42:1 → 3.12:1 sobre fondo: AA para componentes de UI. */
+  --ui-border-accented: #78948a;
 }
 
 /* Capa 2: tokens semánticos del tema oscuro (Matrix). */
@@ -73,7 +74,8 @@
 
   --ui-border: #343936;
   --ui-border-muted: #2c312e;
-  --ui-border-accented: #414744;
+  /* 2.03:1 → 3.55:1 sobre fondo: AA para componentes de UI. */
+  --ui-border-accented: #5f6d65;
 }
 
 /* Capa 3: estilos base y accesibilidad de movimiento. */
@@ -107,13 +109,8 @@
   }
 }
 
-/* Capa 4: foco visible global. Debe ir en components para ganar a base. */
+/* Capa 4: estilos de componente. */
 @layer components {
-  :focus-visible {
-    outline: 2px solid var(--ui-primary);
-    outline-offset: 2px;
-  }
-
   /* Cursor de terminal: parpadeo lento, estático con movimiento reducido. */
   .cursor-blink {
     animation: cursor-blink 1.2s steps(2) infinite;
@@ -138,6 +135,19 @@
     opacity: 0;
   }
 }
+
+/* 2.9 — Foco visible global: outline dashed en verde primario.
+   Fuera de las capas: las reglas :focus-visible de Nuxt UI (que usan
+   --ui-border-inverted) viven en capas y no deben ganar a esta. */
+:focus-visible {
+  outline: 2px dashed var(--ui-primary);
+  outline-offset: 3px;
+}
+
+/* 2.9 — Contraste AA de componentes de UI: bordes acentuados.
+   dark #414744 (2.03:1) → #5f6d65 (3.55:1)
+   light #c4d8cd (1.42:1) → #78948a (3.12:1)
+   Verificado con scripts/check-contrast.mjs */
 
 /* Selector de idiomas en móvil: solo la bandera, sin flecha, botón
    compacto al tamaño de la bandera. Fuera de las capas: las
