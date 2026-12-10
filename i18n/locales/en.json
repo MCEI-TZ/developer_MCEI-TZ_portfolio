@@ -7,14 +7,17 @@
     "achievements": "Achievements",
     "about": "About",
     "contact": "Contact",
-    "cv": "CV"
+    "home": "Home",
+    "cvDownload": "Download CV",
+    "cvComingSoon": "The CV download will be available soon."
   },
   "site": {
     "skipToContent": "Skip to content",
     "home": "MCEI-TZ — Home",
     "menu": "Menu",
     "language": "Change language",
-    "footerNote": "Backend engineer portfolio"
+    "footerNote": "Backend engineer portfolio",
+    "loading": "Loading the system…"
   },
   "home": {
     "hero": {
@@ -28,7 +31,8 @@
       "statusFocus": "Focus",
       "statusFocusValue": "APIs, data pipelines, reliability",
       "statusAvailability": "Availability",
-      "statusAvailabilityValue": "Open to opportunities"
+      "statusAvailabilityValue": "Open to opportunities",
+      "avatarAlt": "Pixel art portrait of MCEI-TZ"
     },
     "sections": {
       "projects": {
@@ -85,10 +89,15 @@
     "contact": {
       "title": "Contact",
       "description": "How to reach me."
-    },
-    "cv": {
-      "title": "CV",
-      "description": "Printable résumé and JSON Resume export."
     }
+  },
+  "footer": {
+    "tagline": "Backend engineer. Systems that stay quiet under load.",
+    "navTitle": "Navigation",
+    "socialTitle": "Connect",
+    "contactTitle": "Contact",
+    "backTop": "Back to top",
+    "availability": "Open to opportunities",
+    "location": "Mexico"
   }
 }

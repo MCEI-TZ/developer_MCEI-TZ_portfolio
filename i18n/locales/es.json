@@ -7,14 +7,17 @@
     "achievements": "Logros",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "cv": "CV"
+    "home": "Inicio",
+    "cvDownload": "Descargar CV",
+    "cvComingSoon": "La descarga del CV estará disponible pronto."
   },
   "site": {
     "skipToContent": "Ir al contenido",
     "home": "MCEI-TZ — Inicio",
     "menu": "Menú",
     "language": "Cambiar idioma",
-    "footerNote": "Portafolio de ingeniero backend"
+    "footerNote": "Portafolio de ingeniero backend",
+    "loading": "Cargando el sistema…"
   },
   "home": {
     "hero": {
@@ -28,7 +31,8 @@
       "statusFocus": "Enfoque",
       "statusFocusValue": "APIs, pipelines de datos, fiabilidad",
       "statusAvailability": "Disponibilidad",
-      "statusAvailabilityValue": "Abierto a oportunidades"
+      "statusAvailabilityValue": "Abierto a oportunidades",
+      "avatarAlt": "Retrato pixel art de MCEI-TZ"
     },
     "sections": {
       "projects": {
@@ -67,7 +71,7 @@
       "description": "Trayectoria profesional."
     },
     "skills": {
-      "title": "Stack",
+      "title": "Tecnologías",
       "description": "Tecnologías y herramientas."
     },
     "education": {
@@ -85,10 +89,15 @@
     "contact": {
       "title": "Contacto",
       "description": "Cómo contactarme."
-    },
-    "cv": {
-      "title": "CV",
-      "description": "Currículum imprimible y exportación JSON Resume."
     }
+  },
+  "footer": {
+    "tagline": "Ingeniero backend. Sistemas silenciosos bajo carga.",
+    "navTitle": "Navegacion",
+    "socialTitle": "Conecta",
+    "contactTitle": "Contacto",
+    "backTop": "Volver arriba",
+    "availability": "Abierto a oportunidades",
+    "location": "Mexico"
   }
 }

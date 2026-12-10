@@ -1,24 +1,29 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* Capa 1: primitivos de marca y tipografía. */
+/* Capa 1: tipografía. Se emiten las usadas por utilities. */
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: "Audiowide", ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-pixel: "VT323", ui-monospace, monospace;
+}
 
-  --color-brand-50: #f0fff4;
-  --color-brand-100: #e0ffe8;
-  --color-brand-200: #c0ffd0;
-  --color-brand-300: #90ffaa;
-  --color-brand-400: #50ff85;
-  --color-brand-500: #00ff66;
-  --color-brand-600: #00e65a;
-  --color-brand-700: #00c94f;
-  --color-brand-800: #00a843;
-  --color-brand-900: #007a3d;
-  --color-brand-950: #005523;
+/* Capa 1: primitivos de marca y movimiento.
+   La paleta va en un bloque @theme static para que Tailwind siempre
+   emita las variables, ya que los tokens semánticos las referencian
+   por var() y no mediante utilities. */
+@theme static {
+  --color-brand-50: #eafff4;
+  --color-brand-100: #cdfae4;
+  --color-brand-200: #a3f3cf;
+  --color-brand-300: #77edba;
+  --color-brand-400: #6fe0a4;
+  --color-brand-500: #50d890;
+  --color-brand-600: #36c57b;
+  --color-brand-700: #25a965;
+  --color-brand-800: #1d8a53;
+  --color-brand-900: #14663c;
+  --color-brand-950: #0b4227;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-fast: 150ms;
@@ -26,49 +31,51 @@
   --duration-slow: 400ms;
 }
 
-/* Capa 2: tokens semánticos del tema claro. Nuxt UI los consume. */
+/* Capa 2: tokens semánticos del tema claro (Mint). */
 :root {
   --ui-radius: 0.375rem;
   --ui-container: 80rem;
 
-  --ui-primary: var(--ui-color-brand-900);
-  --ui-secondary: oklch(0.5 0.17 255);
+  --ui-primary: var(--color-brand-900);
+  --ui-secondary: #2f6f9f;
 
-  --ui-bg: oklch(0.985 0.003 250);
-  --ui-bg-muted: oklch(0.965 0.005 250);
+  --ui-bg: #f4fbf8;
+  --ui-bg-muted: #ecf6f1;
   --ui-bg-elevated: #ffffff;
-  --ui-bg-accented: oklch(0.93 0.008 250);
+  --ui-bg-accented: #e2efe9;
 
-  --ui-text: oklch(0.3 0.02 260);
-  --ui-text-muted: oklch(0.48 0.02 260);
-  --ui-text-dimmed: oklch(0.6 0.015 260);
-  --ui-text-toned: oklch(0.4 0.02 260);
-  --ui-text-highlighted: oklch(0.18 0.02 260);
+  --ui-text: #1d2a24;
+  --ui-text-muted: #4b5a52;
+  --ui-text-dimmed: #64736b;
+  --ui-text-toned: #33423b;
+  --ui-text-highlighted: #101b15;
 
-  --ui-border: oklch(0.9 0.008 250);
-  --ui-border-muted: oklch(0.93 0.006 250);
-  --ui-border-accented: oklch(0.85 0.01 250);
+  --ui-border: #d7e6de;
+  --ui-border-muted: #e0ece6;
+  /* 1.42:1 → 3.12:1 sobre fondo: AA para componentes de UI. */
+  --ui-border-accented: #78948a;
 }
 
-/* Capa 2: tokens semánticos del tema oscuro. */
+/* Capa 2: tokens semánticos del tema oscuro (Matrix). */
 .dark {
-  --ui-primary: var(--ui-color-brand-400);
-  --ui-secondary: oklch(0.72 0.16 255);
+  --ui-primary: var(--color-brand-500);
+  --ui-secondary: #4f98ca;
 
-  --ui-bg: oklch(0.145 0.01 260);
-  --ui-bg-muted: oklch(0.18 0.012 260);
-  --ui-bg-elevated: oklch(0.2 0.012 260);
-  --ui-bg-accented: oklch(0.25 0.015 260);
+  --ui-bg: #0b0f0c;
+  --ui-bg-muted: #121713;
+  --ui-bg-elevated: #272727;
+  --ui-bg-accented: #2f322f;
 
-  --ui-text: oklch(0.88 0.01 250);
-  --ui-text-muted: oklch(0.68 0.015 250);
-  --ui-text-dimmed: oklch(0.55 0.015 250);
-  --ui-text-toned: oklch(0.78 0.012 250);
-  --ui-text-highlighted: oklch(0.98 0.005 250);
+  --ui-text: #effffb;
+  --ui-text-muted: #b7c9c0;
+  --ui-text-dimmed: #8aa094;
+  --ui-text-toned: #d3e2da;
+  --ui-text-highlighted: #ffffff;
 
-  --ui-border: oklch(0.28 0.015 260);
-  --ui-border-muted: oklch(0.24 0.012 260);
-  --ui-border-accented: oklch(0.32 0.018 260);
+  --ui-border: #343936;
+  --ui-border-muted: #2c312e;
+  /* 2.03:1 → 3.55:1 sobre fondo: AA para componentes de UI. */
+  --ui-border-accented: #5f6d65;
 }
 
 /* Capa 3: estilos base y accesibilidad de movimiento. */
@@ -99,5 +106,150 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Capa 4: estilos de componente. */
+@layer components {
+  /* Cursor de terminal: parpadeo lento, estático con movimiento reducido. */
+  .cursor-blink {
+    animation: cursor-blink 1.2s steps(2) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-blink {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 2.9 — Foco visible global: outline dashed en verde primario.
+   Fuera de las capas: las reglas :focus-visible de Nuxt UI (que usan
+   --ui-border-inverted) viven en capas y no deben ganar a esta. */
+:focus-visible {
+  outline: 2px dashed var(--ui-primary);
+  outline-offset: 3px;
+}
+
+/* 2.9 — Contraste AA de componentes de UI: bordes acentuados.
+   dark #414744 (2.03:1) → #5f6d65 (3.55:1)
+   light #c4d8cd (1.42:1) → #78948a (3.12:1)
+   Verificado con scripts/check-contrast.mjs */
+
+/* Selector de idiomas en móvil: solo la bandera, sin flecha, botón
+   compacto al tamaño de la bandera. Fuera de las capas: las
+   utilities (flex, ps-9/pe-9) viven en la capa utilities, que
+   siempre gana a components, y el botón lleva él mismo la clase
+   locale-select (no sirve un selector de descendiente). */
+@media (width <= 639.5px) {
+  .locale-select {
+    width: 2.75rem;
+    height: 2.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .locale-select [data-slot="value"],
+  .locale-select [data-slot="trailing"] {
+    display: none;
+  }
+}
+
+/* 2.7 — Feedback de pulsación y transición para todos los botones.
+   Sin capa para ganar a las utilities de transición de Nuxt UI. */
+[data-slot="base"]:not(:disabled) {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, opacity, box-shadow, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+[data-slot="base"]:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* 2.7 — Micro-feedback al cambiar de tema: el fondo y el header
+   cambian de color suavemente. */
+body {
+  transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+
+header,
+footer {
+  transition: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+}
+
+/* 2.7 — Aparición de secciones al entrar en el viewport.
+   Las clases las añade JS solo cuando el movimiento está permitido. */
+main section {
+  transition: opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard);
+}
+
+main section.section-hidden {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+main section.section-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 2.7 — Barra de progreso de lectura (componente ScrollProgress). */
+.scroll-progress {
+  transition: transform 80ms linear;
+}
+
+/* 2.7 — Transición de página (cambios de ruta e idioma). */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* Splash screen: barra indeterminada mientras cargan los recursos.
+   Anima transform (composición en GPU), nunca left/top: animar
+   propiedades de layout traba el hilo principal en cada frame. */
+.splash-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-bar::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inline-size: 40%;
+  background: var(--ui-primary);
+  animation: splash-slide 1s var(--ease-standard) infinite;
+}
+
+@keyframes splash-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
   }
 }

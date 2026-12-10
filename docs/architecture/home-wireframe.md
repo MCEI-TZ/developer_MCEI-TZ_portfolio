@@ -1,81 +1,65 @@
 # Wireframe de la home
 
-> Tarea 1.8 de Fase 1 (issue #4). Prototipo implementado en `app/pages/index.vue`.
+> Tarea 1.8 de Fase 1, reescrita en Fase 2 (2026-12) para reflejar el hero terminal y las secciones aprobadas.
 
 ## Wireframe
 
 ```text
 ┌─────────────────────────────────────────────────────┐
-│ Toolbar: [Menú]      MCEI·TZ      [EN/ES] [Tema]    │
-│ Nav: Projects · Experience · Stack · Contact         │
+│ Toolbar: [Menú]  (favicon)MCEI·TZ  [CV][🇺🇸 EN][Tema]│
+│ Nav ≥1024px: Inicio · Sobre mí · Proyectos · Stack · │
+│              Contacto (iconos + hover verde)         │
 ├─────────────────────────────────────────────────────┤
-│                                                     │
-│  Backend engineer                                   │
-│  Systems that stay quiet under load.                │
-│                                                     │
-│  Description …                       ┃ Now          │
-│                                      ┃ Focus        │
-│  [View projects] [Contact]           ┃ Availability │
-│                                                     │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │ ● ● ●  mcei-tz           ← ventana Warp          │ │
+│ │                                                 │ │
+│ │ $ whoami            (frame pixel del avatar)    │ │
+│ │ SYSTEMS THAT STAY QUIET UNDER LOAD_   ← h1 verde │ │
+│ │ descripción                        [avatar webp] │ │
+│ │ # now: …   # focus: …  # availability: …_        │ │
+│ │ [📂 View projects] [✉ Contact]                  │ │
+│ └─────────────────────────────────────────────────┘ │
+│             (splash $ boot mcei-tz_ al cargar)      │
 ├─────────────────────────────────────────────────────┤
-│ Projects                                            │
-│  ┌──────────────────┐  ┌──────────────────┐         │
-│  │ API gateway      │  │ Data pipeline    │         │
-│  │ Description      │  │ Description      │         │
-│  │ [Node] [PG] [R]  │  │ [Py] [Kafka] [TS]│         │
-│  └──────────────────┘  └──────────────────┘         │
+│ Projects   ← tarjetas editoriales limpias,          │
+│             hover: lift + sombra verde, badges tech│
 ├─────────────────────────────────────────────────────┤
-│ Experience                                          │
-│  ┌──────────────────┐  ┌──────────────────┐         │
-│  │ Backend Engineer │  │ Backend Intern   │        │
-│  │ Example Company  │  │ Example Startup  │         │
-│  └──────────────────┘  └──────────────────┘         │
+│ Experience ← formato log: fecha VT323 izquierda,   │
+│             borde-l izquierdo, hover → verde         │
 ├─────────────────────────────────────────────────────┤
-│ Stack                                               │
-│  Languages        Data                              │
-│  [TS] [Python] [Go]                                │
-│  Infrastructure   Practices                        │
-│  [Docker] [Actions] [Vercel]                        │
+│ Stack      ← títulos VT323 verdes con icono         │
+│             (</> · Data · Infra · Practices)        │
 ├─────────────────────────────────────────────────────┤
-│ Education                                           │
-│  Bachelor of Science in Computer Science            │
+│ Education  ← lista editorial con separadores        │
 ├─────────────────────────────────────────────────────┤
-│ Achievements                                        │
-│  Internal reliability award                         │
-│  Talk: Practical backend observability              │
+│ Achievements ← formato log (borde-l + fecha VT323)  │
 ├─────────────────────────────────────────────────────┤
-│ Contact                                             │
-│  [Contact] [GitHub]                                 │
+│ Footer: identidad · disponibilidad · México ·        │
+│         navegación · GitHub/Contacto/CV · © año     │
 └─────────────────────────────────────────────────────┘
+       (+ speed dial con anillo de progreso, esquina)
 ```
+
+**Sin sección de contacto** en la home (2026-12-03): el contacto vive en el header (nav), el drawer, el hero (CTA) y el footer; la página `/contact` sigue existiendo.
 
 ## Jerarquía
 
-- Un único `h1` por página.
-- `h2` para cada sección.
-- `h3` para cada proyecto, rol, formación o logro.
-- Etiquetas técnicas con Silkscreen.
-- Titulares con Audiowide.
-
-## Composición
-
-- Hero en rejilla de 12 columnas: 8 para el mensaje y 4 para el estado.
-- Proyectos en tarjetas editoriales a dos columnas.
-- Experiencia en tarjetas apiladas a dos columnas.
-- Skills agrupados por categoría, con badges de icono + texto.
-- Educación en lista simple.
-- Logros en lista editorial.
-- Contacto con dos CTAs.
+- Un único `h1` por página: título typewriter con texto completo en `sr-only` para SEO y lectores.
+- `h2` para cada sección (Audiowide, verde).
+- `h3` para proyectos, roles, grupos de skills, formación y logros.
+- Etiquetas técnicas con VT323.
 
 ## Interacción
 
-- Tarjetas con transición de borde en hover.
-- Badges con fondo suave y icono de la tecnología.
-- Enlaces con color primario y foco visible.
-- `prefers-reduced-motion` desactiva animaciones.
+- Typewriter del h1 al montar (instantáneo con reduced-motion).
+- Cursor `_` VT323 parpadeando lento (1.2s) al final de la última línea.
+- Secciones aparecen (fade + 1rem) al entrar al viewport.
+- Barra de progreso de lectura fija arriba; speed dial abajo-derecha con anillo de scroll.
+- Botones: hundimiento `scale(0.96)` al presionar + transiciones.
+- Tarjetas: hover/touch con lift + sombra verde + borde verde + título a verde.
 
 ## Notas del prototipo
 
 - El contenido es placeholder y se reemplaza en Fase 3.
-- Los textos de la interfaz son bilingües.
-- El diseño evita el patrón genérico de hero con degradado y tarjetas iguales.
+- Textos de interfaz bilingües; prompts de terminal siempre en inglés.
+- Avatar: 112px en móvil, 192/224 en tablet/desktop, dentro de un marco con fundido inferior.

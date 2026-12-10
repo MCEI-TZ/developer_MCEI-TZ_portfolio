@@ -6,14 +6,13 @@
 
 ## Estado actual
 
-- **Fase activa:** 1 — Arquitectura y diseño (refinada y lista para PR).
+- **Fase activa:** 2 — Interfaz completa. **Cerrada el 2026-12-09** a la espera del merge del PR final.
+- **Fase 1:** cerrada. PR #5 fusionado en `main` (`eeec998`). Issue #4 cerrado.
 - **Fase 0:** cerrada. PR #2 fusionado en `main` (`1a4107c`). Issue #1 con milestone `Phase 0` y labels `phase:0`.
 - **Documentación de agentes:** PR #3 fusionado en `main` (`4cbbc15`). Rama borrada.
-- **Rama de trabajo actual:** `feat/phase-1-architecture`, desde `main` (`4cbbc15`).
-- **Issue de Fase 1:** #4 (milestone `Phase 1`, labels `enhancement`, `phase:1`, `area:ui`, `area:content`, asignado a `MCEI-TZ`).
-- **Cuestionario de arquitectura:** respondido y refinado con preguntas de diseño.
-- **Skills, labels y milestones:** aprobados y creados (ver `AGENTS.md`).
-- **PR de Fase 1:** #5 abierto, con refinamientos pendientes de push.
+- **Rama de trabajo:** `feat/phase-2-design`, desde `fix/i18n-locale-switcher` con `main` (`a09e466`) mergeado.
+- **PR de i18n:** #6 fusionado en `main` (`a09e466`). Rama `fix/i18n-locale-switcher` borrada.
+- **Issue de Fase 2:** #7 (milestone `Phase 2`, asignado a `MCEI-TZ`). Se cierra con el PR final.
 
 ## Decisiones cerradas
 
@@ -104,6 +103,34 @@
 - [ ] **Fase 4 — Funcionalidades:** búsqueda, filtros, i18n, CV imprimible + JSON Resume, contacto, IA (solo si se aprueba).
 - [ ] **Fase 5 — Calidad:** Vitest, Playwright, axe, SEO, performance, seguridad, cross-browser.
 - [ ] **Fase 6 — Despliegue:** Vercel, dominio, CI final, Search Console, monitorización, mantenimiento.
+
+## Fase 2 — Interfaz: terminal retro Nivel 2 (cerrada)
+
+Dirección artística aprobada: **terminal retro editorial**, paleta **Matrix dark** (default) + **Mint light**, pixel art como firma (avatar + favicon del propietario).
+
+- [x] 2.1 Tokens: paleta Matrix (`#50d890`/`#4f98ca`/`#effffb`/fondo `#0b0f0c` + superficies `#272727`) y Mint light. Fix de emisión con `@theme static`. — `4eeb841`, `b5798c6`
+- [x] 2.2 Tipografía final: Geist (cuerpo), Audiowide (titulares), VT323 (pixel/terminal). — `929ead7`
+- [x] 2.3 Favicon pixel conectado al head + avatar por tema (webp) con marco y glow. — `b8c8578`, `69e85d2`
+- [x] 2.4 Shell: nav 6 ítems con iconos, drawer `> menu`, footer informativo, hovers verdes, speed dial con anillo de progreso. — `1958e93`, `69e85d2`
+- [x] 2.5 Hero terminal estilo Warp: ventana, `$ whoami`, typewriter, cursor `_`, estado como comentarios. — `627d641`
+- [x] 2.6 Secciones: experiencia/logros en formato log (borde + hover), skills con títulos VT323 verdes e iconos, sin sección de contacto en la home. CV sin página: botón con toast (generación real del PDF aplazada por seguridad). — `9a3bcda`, `223791d`
+- [x] 2.7 Estados interactivos: presión/transiciones en botones, lift+sombra en tarjetas, barra de progreso superior, reveal de secciones, toast VT323, transiciones de tema y página, **splash screen** tipo arranque con failsafes. — `a3d5083`
+- [x] 2.8 Responsive 360–1440 + landscape: avatar pequeño en móvil, footer 2 columnas, nav compacta, feedback táctil. — `57152c8`
+- [x] 2.9 Accesibilidad: foco dashed verde uniforme (fuera de capas), contraste AA verificado con `scripts/check-contrast.mjs` (bordes acentuados ajustados), flujo de teclado completo, selector de idiomas tipo country-picker. — `06be42c`
+- [x] 2.10 SEO base: og:image 1200×630 (capturada desde HTML con las fuentes reales) + Open Graph; sitemap/robots esperan al dominio (Fase 6). Metadatos por página ya con i18n.
+
+### Reglas de proceso heredadas de Fase 2 (ver `AGENTS.md`)
+
+- Vitest + `@nuxt/test-utils` en el flujo: cada feature trae sus pruebas (`tests/`, 14 pruebas).
+- Sin confirmación del usuario no se commitea.
+- Errores de consola bloqueantes; warnings se resuelven cuando es posible.
+- Registro de errores y soluciones en `AGENTS.md` sección 10.
+
+### Cambios de alcance registrados
+
+- Temas estacionales → **rechazados**; solo dark (default) + light.
+- CV: página `/cv` **eliminada**; botón genera el PDF en cliente — jsPDF instalado y **retirado** pendiente revisión de seguridad; mientras tanto el botón informa "próximamente".
+- Hero sin foto: avatar pixel-art del propietario en ambos temas.
 
 ## Skills y herramientas
 
